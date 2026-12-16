@@ -1,0 +1,644 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AERONAUTICA — Create Livery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#111315',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F7F6F2',
+        'on-primary-container': '#111315',
+        'accent': '#E84C22',
+        'on-accent': '#111315',
+        'accent-container': '#FFF1EC',
+        'on-accent-container': '#9A2B0C',
+        'secondary': '#15803D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#ECFDF3',
+        'on-secondary-container': '#15803D',
+        'surface': '#F7F6F2',
+        'on-surface': '#111315',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FAF9F6',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F0EFE9',
+        'surface-container-highest': '#E8E6DF',
+        'nav-active': '#F7F6F2',
+        'border-hairline': '#E2E0D8',
+        'chart-grid': '#ECEAE4',
+        'on-surface-variant': '#373B42',
+        'muted': '#5C626B',
+        'outline': '#C9C6BC',
+        'outline-variant': '#E2E0D8',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF3',
+        'on-success-container': '#15803D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '4px',
+        'xl': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-xl': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'mono-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (min-width: 1024px) {
+      .sidebar-rail {
+        width: 230px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent/20 selection:text-on-surface">
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar (230px width, Pure White #FFFFFF, 1px right border #E2E0D8) -->
+    <aside class="sidebar-rail hidden lg:flex lg:flex-col lg:shrink-0 bg-surface-container border-r border-border-hairline min-h-[1024px] justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <!-- Top Wordmark (56px height) -->
+        <div class="h-14 px-4 border-b border-border-hairline flex items-center gap-2.5">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 19L10.5 4H14.5L12 19H5Z" fill="#111315"></path>
+            <path d="M14.5 14L19 19H14.5V14Z" fill="#E84C22"></path>
+          </svg>
+          <span data-design-text-token="title-sm" class="font-headline text-title-sm font-bold tracking-widest uppercase text-on-surface">AERONAUTICA</span>
+        </div>
+
+        <!-- Navigation Links (36px row height) -->
+        <nav aria-label="Primary Navigation" class="py-4 flex flex-col gap-5">
+          <!-- MARKETPLACE -->
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="px-4 mb-1.5 text-label-sm font-semibold uppercase tracking-widest text-muted">MARKETPLACE</span>
+            <a href="#overview" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">dashboard</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Overview</span>
+            </a>
+            <a href="#explore-liveries" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">explore</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Explore Liveries</span>
+            </a>
+            <a href="#my-liveries" aria-current="page" class="h-9 px-4 flex items-center gap-2.5 bg-nav-active border-l-2 border-accent text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;">flight_takeoff</span>
+              <span data-design-text-token="label-lg" class="text-label-lg font-semibold">My Liveries</span>
+            </a>
+            <a href="#aircraft-catalog" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">airlines</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Aircraft Catalog</span>
+            </a>
+            <a href="#artists" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">palette</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Artists</span>
+            </a>
+          </div>
+
+          <!-- TRADING -->
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="px-4 mb-1.5 text-label-sm font-semibold uppercase tracking-widest text-muted">TRADING</span>
+            <a href="#custom-commissions" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">design_services</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Custom Commissions</span>
+            </a>
+            <a href="#my-orders" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">receipt_long</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">My Orders</span>
+            </a>
+            <a href="#offers-negotiations" class="h-9 px-4 flex items-center justify-between border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[17px] text-muted">handshake</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Offers &amp; Negotiations</span>
+              </span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-4 h-4 px-1.5 rounded bg-primary text-on-primary font-mono text-mono-sm tabular-nums">4</span>
+            </a>
+          </div>
+
+          <!-- ACCOUNT -->
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="px-4 mb-1.5 text-label-sm font-semibold uppercase tracking-widest text-muted">ACCOUNT</span>
+            <a href="#wallet" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">account_balance_wallet</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Wallet</span>
+            </a>
+            <a href="#transaction-history" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">history</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Transaction History</span>
+            </a>
+            <a href="#profile" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">person</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Profile</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Bottom Anchored User Row -->
+      <div class="px-4 py-3 border-t border-border-hairline flex items-center justify-between gap-2">
+        <a href="#profile" class="flex items-center gap-2.5 min-w-0 hover:text-accent transition-colors">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCaSNHRdHoW4tQZlw1tsIH3KhLRlQzNea_vUQbXkvWrir41_Qs0Kfyid8xd7GBsyoz2ot_oaARyFTF1tT9XhUKCRm0nPaMOfo7Ogvo6L57nfADIcqZHMhEX8T1S1-gfGJQP6W9akg-c50DJAn0-opqHKCVz5WjTwk8F_9tE97g4RkJzRvhTE3Bc72WnUxOwXpP0JUIVSognfCxzxfAkAp6TNiDMeDzn-buXD4Bq7s-vGcszRIcM7j-Y" alt="SkylinePilot avatar" class="w-6 h-6 rounded-full object-cover border border-border-hairline shrink-0">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface truncate">@SkylinePilot</span>
+        </a>
+        <span class="material-symbols-outlined text-[15px] text-accent shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" title="Verified Artist" aria-label="Verified Artist">verified</span>
+      </div>
+    </aside>
+
+    <!-- Main Right Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Utility Bar (56px height) -->
+      <header class="sticky top-0 z-30 h-14 bg-surface-container border-b border-border-hairline px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 max-w-md">
+          <button type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded bg-surface border border-border-hairline text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]">menu</span>
+          </button>
+
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full">
+            <span class="material-symbols-outlined text-[16px] text-muted absolute left-3 pointer-events-none">search</span>
+            <input id="global-search" type="search" aria-label="Search liveries, aircraft models, or artists" placeholder="Search liveries, aircraft models, or artists..." class="w-full h-8 pl-9 pr-11 rounded bg-surface border border-border-hairline text-body-md text-on-surface placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+            <kbd class="absolute right-2 px-1.5 py-0.5 rounded-sm bg-surface-container text-muted font-mono text-mono-sm border border-border-hairline">⌘K</kbd>
+          </form>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="hidden sm:flex items-center h-8 rounded bg-surface border border-border-hairline divide-x divide-border-hairline font-mono text-mono-md tabular-nums" aria-label="Multi-currency wallet balances">
+            <span class="px-3 text-on-surface font-medium">R$ 24,850</span>
+            <span class="px-3 text-on-surface font-medium">4,820 WP</span>
+            <span class="px-3 text-success font-medium">$342.50</span>
+          </div>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded bg-surface border border-border-hairline text-on-surface-variant hover:text-on-surface hover:border-primary/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]">notifications</span>
+            <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-accent"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content: Create Livery -->
+      <main class="flex-1 p-6 flex flex-col gap-5 max-w-[1440px] w-full mx-auto">
+
+        <!-- Breadcrumb + Title -->
+        <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex flex-col gap-1">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-body-sm text-muted">
+              <a href="#my-liveries" class="hover:text-on-surface transition-colors">My Liveries</a>
+              <span>/</span>
+              <span class="text-on-surface font-medium">Create Livery</span>
+            </nav>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Create New Livery</h1>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button type="button" class="h-9 px-3.5 rounded bg-surface-container border border-border-hairline hover:border-primary text-label-lg text-on-surface transition-colors">Save as Draft</button>
+            <button type="button" class="h-9 px-4 rounded bg-primary text-on-primary hover:bg-on-surface-variant text-label-lg font-medium transition-colors">Publish Livery</button>
+          </div>
+        </section>
+
+        <!-- 2-Column Layout (60% Details & Pricing / 40% Image Gallery) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+          <!-- Left Column (7/12 ≈ 58-60%) -->
+          <div class="lg:col-span-7 flex flex-col gap-5">
+
+            <!-- Core Details (liveries table) -->
+            <section class="bg-surface-container border border-border-hairline rounded p-5 flex flex-col gap-4">
+              <div class="flex items-center justify-between border-b border-border-hairline pb-3">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Core Livery Specification</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted uppercase">TABLE: liveries</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="md:col-span-2 flex flex-col gap-1.5">
+                  <label for="livery-name" data-design-text-token="label-md" class="text-label-md text-on-surface">Livery Name <span class="text-muted font-mono text-mono-sm">(varchar 100)</span></label>
+                  <input id="livery-name" type="text" maxlength="100" placeholder="e.g., Lufthansa Retro Boeing 747-400F" class="h-9 px-3 rounded bg-surface border border-border-hairline text-body-md text-on-surface placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="aircraft-select" data-design-text-token="label-md" class="text-label-md text-on-surface">Compatible Aircraft</label>
+                  <select id="aircraft-select" class="h-9 pl-3 pr-8 rounded bg-surface border border-border-hairline text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option value="Concorde">Concorde (Supersonic)</option>
+                    <option value="Su-27 Flanker">Su-27 Flanker (Military Jet)</option>
+                    <option value="Boeing 747-400F">Boeing 747-400F (Cargo)</option>
+                    <option value="F-22 Raptor">F-22 Raptor (Military Jet)</option>
+                    <option value="ATR 72-600">ATR 72-600 (Regional)</option>
+                    <option value="Douglas DC-3">Douglas DC-3 (Classic Prop)</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="max-sales" data-design-text-token="label-md" class="text-label-md text-on-surface">Maximum Sales Cap <span class="text-muted font-mono text-mono-sm">(optional)</span></label>
+                  <input id="max-sales" type="number" min="1" placeholder="Leave blank for unlimited" class="h-9 px-3 rounded bg-surface border border-border-hairline font-mono text-mono-md text-on-surface placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+              </div>
+
+              <!-- Classification Radio Cards (chk_custom_commission_sync) -->
+              <div class="flex flex-col gap-2">
+                <span data-design-text-token="label-md" class="text-label-md text-on-surface">Classification &amp; Commission Sync</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="classification-card cursor-pointer rounded border border-primary bg-surface-container-low p-3 flex items-start gap-2.5 transition-colors">
+                    <input type="radio" name="livery-classification" value="standard" checked class="mt-0.5 text-primary focus:ring-primary">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface">Standard Catalog Livery</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">is_custom = false</span>
+                    </div>
+                  </label>
+                  <label class="classification-card cursor-pointer rounded border border-border-hairline bg-surface p-3 flex items-start gap-2.5 transition-colors">
+                    <input type="radio" name="livery-classification" value="custom" class="mt-0.5 text-primary focus:ring-primary">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface">Custom Commission Livery</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">is_custom = true · private</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Linked Commission Selector (hidden unless Custom selected) -->
+              <div id="commission-link-box" hidden class="p-3.5 rounded bg-accent-container border border-accent/30 flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <label for="commission-select" data-design-text-token="label-md" class="text-label-md text-on-accent-container font-semibold">Linked Commission Order (Required)</label>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-accent-container">chk_custom_commission_sync</span>
+                </div>
+                <select id="commission-select" class="h-9 pl-3 pr-8 rounded bg-surface-container border border-border-hairline text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="2041">#CM-2041 · @SkylinePilot · Su-27 Flanker</option>
+                  <option value="2038">#CM-2038 · @AeroFreight · Boeing 747-400F</option>
+                  <option value="2035">#CM-2035 · @NordicAir · ATR 72-600</option>
+                </select>
+              </div>
+
+              <!-- Publication Status -->
+              <div class="flex flex-col gap-1.5">
+                <label for="status-select" data-design-text-token="label-md" class="text-label-md text-on-surface">Publication Status</label>
+                <select id="status-select" class="h-9 pl-3 pr-8 rounded bg-surface border border-border-hairline font-mono text-mono-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="draft">draft — Saved privately in studio</option>
+                  <option value="public" selected>public — Listed in marketplace catalog</option>
+                  <option value="private">private — Direct commission / invite only</option>
+                  <option value="archived">archived — Hidden from catalog</option>
+                </select>
+              </div>
+            </section>
+
+            <!-- Multi-Currency Price Groups (livery_price_options) -->
+            <section class="bg-surface-container border border-border-hairline rounded p-5 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border-hairline pb-3">
+                <div>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Multi-Currency Payment Options</h2>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-muted">Define single-currency prices or hybrid split bundles per option group.</p>
+                </div>
+                <button id="add-price-group-btn" type="button" class="h-8 px-3 rounded bg-surface border border-border-hairline hover:border-primary text-label-md text-on-surface inline-flex items-center gap-1.5 transition-colors">
+                  <span class="material-symbols-outlined text-[15px]">add</span>
+                  <span data-design-text-token="label-md">+ Add Payment Option Group</span>
+                </button>
+              </div>
+
+              <div id="price-groups-list" class="flex flex-col gap-3">
+
+                <!-- Option Group 1: Single Robux -->
+                <div class="price-group-card rounded border border-border-hairline bg-surface-container-low p-3.5 flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded bg-primary text-on-primary">GROUP 1</span>
+                      <span data-design-text-token="label-md" class="text-label-md text-on-surface">Standard Robux Option</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                        <input type="checkbox" checked class="rounded border-border-hairline text-accent focus:ring-accent">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">is_negotiable</span>
+                      </label>
+                      <button type="button" class="remove-group-btn text-muted hover:text-error transition-colors" aria-label="Remove option group">
+                        <span class="material-symbols-outlined text-[17px]">delete</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div class="flex flex-col gap-1">
+                      <span data-design-text-token="label-sm" class="text-label-sm uppercase text-muted">Robux (R$)</span>
+                      <input type="number" value="400" class="h-8 px-2.5 rounded bg-surface-container border border-border-hairline font-mono text-mono-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                    </div>
+                    <div class="flex flex-col gap-1">
+                      <span data-design-text-token="label-sm" class="text-label-sm uppercase text-muted">Wingz Point (WP)</span>
+                      <input type="number" placeholder="0" class="h-8 px-2.5 rounded bg-surface-container border border-border-hairline font-mono text-mono-md text-on-surface placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                    </div>
+                    <div class="flex flex-col gap-1">
+                      <span data-design-text-token="label-sm" class="text-label-sm uppercase text-muted">Cash (IDR Rp)</span>
+                      <input type="number" placeholder="0" class="h-8 px-2.5 rounded bg-surface-container border border-border-hairline font-mono text-mono-md text-on-surface placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Option Group 2: Hybrid Split -->
+                <div class="price-group-card rounded border border-border-hairline bg-surface-container-low p-3.5 flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded bg-primary text-on-primary">GROUP 2</span>
+                      <span data-design-text-token="label-md" class="text-label-md text-on-surface">Hybrid Split Bundle</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                        <input type="checkbox" checked class="rounded border-border-hairline text-accent focus:ring-accent">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">is_negotiable</span>
+                      </label>
+                      <button type="button" class="remove-group-btn text-muted hover:text-error transition-colors" aria-label="Remove option group">
+                        <span class="material-symbols-outlined text-[17px]">delete</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div class="flex flex-col gap-1">
+                      <span data-design-text-token="label-sm" class="text-label-sm uppercase text-muted">Robux (R$)</span>
+                      <input type="number" value="150" class="h-8 px-2.5 rounded bg-surface-container border border-border-hairline font-mono text-mono-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                    </div>
+                    <div class="flex flex-col gap-1">
+                      <span data-design-text-token="label-sm" class="text-label-sm uppercase text-muted">Wingz Point (WP)</span>
+                      <input type="number" value="500" class="h-8 px-2.5 rounded bg-surface-container border border-border-hairline font-mono text-mono-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                    </div>
+                    <div class="flex flex-col gap-1">
+                      <span data-design-text-token="label-sm" class="text-label-sm uppercase text-muted">Cash (IDR Rp)</span>
+                      <input type="number" placeholder="0" class="h-8 px-2.5 rounded bg-surface-container border border-border-hairline font-mono text-mono-md text-on-surface placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Option Group 3: Cash IDR -->
+                <div class="price-group-card rounded border border-border-hairline bg-surface-container-low p-3.5 flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded bg-primary text-on-primary">GROUP 3</span>
+                      <span data-design-text-token="label-md" class="text-label-md text-on-surface">Direct Cash (IDR)</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                        <input type="checkbox" class="rounded border-border-hairline text-accent focus:ring-accent">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">is_negotiable</span>
+                      </label>
+                      <button type="button" class="remove-group-btn text-muted hover:text-error transition-colors" aria-label="Remove option group">
+                        <span class="material-symbols-outlined text-[17px]">delete</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div class="flex flex-col gap-1">
+                      <span data-design-text-token="label-sm" class="text-label-sm uppercase text-muted">Robux (R$)</span>
+                      <input type="number" placeholder="0" class="h-8 px-2.5 rounded bg-surface-container border border-border-hairline font-mono text-mono-md text-on-surface placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                    </div>
+                    <div class="flex flex-col gap-1">
+                      <span data-design-text-token="label-sm" class="text-label-sm uppercase text-muted">Wingz Point (WP)</span>
+                      <input type="number" placeholder="0" class="h-8 px-2.5 rounded bg-surface-container border border-border-hairline font-mono text-mono-md text-on-surface placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                    </div>
+                    <div class="flex flex-col gap-1">
+                      <span data-design-text-token="label-sm" class="text-label-sm uppercase text-muted">Cash (IDR Rp)</span>
+                      <input type="number" value="75000" class="h-8 px-2.5 rounded bg-surface-container border border-border-hairline font-mono text-mono-md text-success focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column: Livery Images Manager (5/12 ≈ 40%) -->
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            <section class="bg-surface-container border border-border-hairline rounded p-5 flex flex-col gap-4">
+              <div class="flex items-center justify-between border-b border-border-hairline pb-3">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Livery Images</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted uppercase">TABLE: livery_images</span>
+              </div>
+
+              <!-- Upload Zone -->
+              <div class="rounded border border-dashed border-outline bg-surface-container-low p-5 flex flex-col items-center justify-center text-center gap-2">
+                <span class="material-symbols-outlined text-[24px] text-muted">cloud_upload</span>
+                <p data-design-text-token="label-lg" class="text-label-lg text-on-surface">Drop PNG, JPG, WebP or paste Discord CDN URL</p>
+                <p data-design-text-token="body-sm" class="text-body-sm text-muted">Recommended 16:9 ratio · Max 10MB per screenshot</p>
+                <button type="button" class="mt-1 h-8 px-3 rounded bg-surface-container border border-border-hairline hover:border-primary text-label-md text-on-surface transition-colors">Browse Files</button>
+              </div>
+
+              <!-- Uploaded Preview Grid -->
+              <div class="flex flex-col gap-3">
+                <!-- Image 1 (Primary) -->
+                <div class="rounded border border-primary bg-surface-container-low p-3 flex gap-3 items-start">
+                  <div class="flex flex-col items-center gap-1 pt-1 text-muted">
+                    <span class="material-symbols-outlined text-[16px]">drag_indicator</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">01</span>
+                  </div>
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQR0zzg9ItQjAhK5yOa5RMgG6O3m43j2QRNoWey284ZLBGUklGr20GHwLN5Fvted1VaDCX65r39VZLgZw7KlAh8bDLAEDfDB0sE1hx14fdVxZKv_n3UCWWHDiS8O68KvNovfe2DdPvSudeKOyUtflcn39XD1gJEZMnQncAnwcqw7t5HylV2qd1M5vC224ssPoQO4UmpfxbyLJRcx-mogidXwPjhHZBmeqzQbQG16w5YkaanUmdHJec" alt="Side profile preview" class="w-24 h-14 rounded-sm object-cover border border-border-hairline shrink-0">
+                  <div class="flex-1 min-w-0 flex flex-col gap-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                        <input type="radio" name="primary-cover" checked class="text-accent focus:ring-accent">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-1.5 py-0.5 rounded bg-accent-container text-on-accent-container uppercase">Primary Cover</span>
+                      </label>
+                      <button type="button" aria-label="Delete image" class="text-muted hover:text-error transition-colors">
+                        <span class="material-symbols-outlined text-[16px]">delete</span>
+                      </button>
+                    </div>
+                    <input type="text" value="Full starboard profile in hangar" aria-label="Image caption" class="h-7 px-2 rounded bg-surface-container border border-border-hairline text-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                  </div>
+                </div>
+
+                <!-- Image 2 -->
+                <div class="rounded border border-border-hairline bg-surface-container-low p-3 flex gap-3 items-start">
+                  <div class="flex flex-col items-center gap-1 pt-1 text-muted">
+                    <span class="material-symbols-outlined text-[16px]">drag_indicator</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">02</span>
+                  </div>
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrChqHo45f6AwozUsdDCrJeLqAyWoKwfcY2JoNuPzjKVtd4UmafuiEAY4BuLDf6lQ96ykkmKB6hQGVkgFKa6AiVy_Vm_F5NaFMe1in-gmLPC-Uz3e1qls84hZFKR9FGv4APOPh2aOrgPQc0zGNK8wllTcI4-qT-Zzvj7G6ZhFb-8YxeSuF8WsCtY4RUDPDcoCbTNGPL5OSXZJzov13GcuuYIv3fvQ9yOKoWW3ZMUwA3AdWYKZKD4sUsx" alt="Nose cone preview" class="w-24 h-14 rounded-sm object-cover border border-border-hairline shrink-0">
+                  <div class="flex-1 min-w-0 flex flex-col gap-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                        <input type="radio" name="primary-cover" class="text-accent focus:ring-accent">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">Set as Primary</span>
+                      </label>
+                      <button type="button" aria-label="Delete image" class="text-muted hover:text-error transition-colors">
+                        <span class="material-symbols-outlined text-[16px]">delete</span>
+                      </button>
+                    </div>
+                    <input type="text" value="Droop-snoot nose &amp; cockpit window trim" aria-label="Image caption" class="h-7 px-2 rounded bg-surface-container border border-border-hairline text-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                  </div>
+                </div>
+
+                <!-- Image 3 -->
+                <div class="rounded border border-border-hairline bg-surface-container-low p-3 flex gap-3 items-start">
+                  <div class="flex flex-col items-center gap-1 pt-1 text-muted">
+                    <span class="material-symbols-outlined text-[16px]">drag_indicator</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">03</span>
+                  </div>
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBUEZ5IdRMFj0dzGdmOWzFU7Oh51VtFarQmhHs-4prS6YboEUfbvUBqxi-JFzg6DM8gobLrn4aLQiIBBZ9X7EnvVoxw0OQ6xpGYOuW_o0N56DSBbkOv9U1C4hikriP7s4nQ2AIqxOefmwESDJdkXZqGMk7uNfoRQR4-SQ_dz4UW_S-6Gd3eCzq5-w70TaEzdz2R2zeVek53BW1KMVOTTPy7at8H-CGdkvFPFMvmgC7_PtvPydtcMw" alt="Tail fin preview" class="w-24 h-14 rounded-sm object-cover border border-border-hairline shrink-0">
+                  <div class="flex-1 min-w-0 flex flex-col gap-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                        <input type="radio" name="primary-cover" class="text-accent focus:ring-accent">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">Set as Primary</span>
+                      </label>
+                      <button type="button" aria-label="Delete image" class="text-muted hover:text-error transition-colors">
+                        <span class="material-symbols-outlined text-[16px]">delete</span>
+                      </button>
+                    </div>
+                    <input type="text" value="Vertical stabilizer &amp; Union Jack detail" aria-label="Image caption" class="h-7 px-2 rounded bg-surface-container border border-border-hairline text-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const radios = document.querySelectorAll('input[name="livery-classification"]');
+      const commissionBox = document.getElementById('commission-link-box');
+      const statusSelect = document.getElementById('status-select');
+
+      radios.forEach((radio) => {
+        radio.addEventListener('change', () => {
+          const isCustom = radio.value === 'custom' && radio.checked;
+          commissionBox.hidden = !isCustom;
+          if (isCustom) {
+            statusSelect.value = 'private';
+          }
+          document.querySelectorAll('.classification-card').forEach((card) => {
+            const checked = card.querySelector('input').checked;
+            card.classList.toggle('border-primary', checked);
+            card.classList.toggle('bg-surface-container-low', checked);
+            card.classList.toggle('border-border-hairline', !checked);
+            card.classList.toggle('bg-surface', !checked);
+          });
+        });
+      });
+
+      const addBtn = document.getElementById('add-price-group-btn');
+      const list = document.getElementById('price-groups-list');
+      let groupCounter = 3;
+
+      addBtn.addEventListener('click', () => {
+        groupCounter += 1;
+        const card = document.createElement('div');
+        card.className = 'price-group-card rounded border border-border-hairline bg-surface-container-low p-3.5 flex flex-col gap-3';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded bg-primary text-on-primary">GROUP ${groupCounter}</span>
+              <span data-design-text-token="label-md" class="text-label-md text-on-surface">Custom Payment Option</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" class="rounded border-border-hairline text-accent focus:ring-accent" />
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">is_negotiable</span>
+              </label>
+              <button type="button" class="remove-group-btn text-muted hover:text-error transition-colors" aria-label="Remove option group">
+                <span class="material-symbols-outlined text-[17px]">delete</span>
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="text-label-sm uppercase text-muted">Robux (R$)</span>
+              <input type="number" placeholder="0" class="h-8 px-2.5 rounded bg-surface-container border border-border-hairline font-mono text-mono-md text-on-surface placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" />
+            </div>
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="text-label-sm uppercase text-muted">Wingz Point (WP)</span>
+              <input type="number" placeholder="0" class="h-8 px-2.5 rounded bg-surface-container border border-border-hairline font-mono text-mono-md text-on-surface placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" />
+            </div>
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="text-label-sm uppercase text-muted">Cash (IDR Rp)</span>
+              <input type="number" placeholder="0" class="h-8 px-2.5 rounded bg-surface-container border border-border-hairline font-mono text-mono-md text-on-surface placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" />
+            </div>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      list.addEventListener('click', (e) => {
+        const btn = e.target.closest('.remove-group-btn');
+        if (btn && list.children.length > 1) {
+          btn.closest('.price-group-card').remove();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

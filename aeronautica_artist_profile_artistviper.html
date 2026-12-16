@@ -1,0 +1,470 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AERONAUTICA — Artist Profile (@ArtistViper)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#111315',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F7F6F2',
+        'on-primary-container': '#111315',
+        'accent': '#E84C22',
+        'on-accent': '#111315',
+        'accent-container': '#FFF1EC',
+        'on-accent-container': '#9A2B0C',
+        'secondary': '#15803D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#ECFDF3',
+        'on-secondary-container': '#15803D',
+        'surface': '#F7F6F2',
+        'on-surface': '#111315',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FAF9F6',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F0EFE9',
+        'surface-container-highest': '#E8E6DF',
+        'nav-active': '#F7F6F2',
+        'border-hairline': '#E2E0D8',
+        'chart-grid': '#ECEAE4',
+        'on-surface-variant': '#373B42',
+        'muted': '#5C626B',
+        'outline': '#C9C6BC',
+        'outline-variant': '#E2E0D8',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF3',
+        'on-success-container': '#15803D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '4px',
+        'xl': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-xl': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'mono-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (min-width: 1024px) {
+      .sidebar-rail {
+        width: 230px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent/20 selection:text-on-surface">
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar (230px width, Pure White #FFFFFF, 1px right border #E2E0D8) -->
+    <aside class="sidebar-rail hidden lg:flex lg:flex-col lg:shrink-0 bg-surface-container border-r border-border-hairline min-h-[1024px] justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-14 px-4 border-b border-border-hairline flex items-center gap-2.5">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 19L10.5 4H14.5L12 19H5Z" fill="#111315"></path>
+            <path d="M14.5 14L19 19H14.5V14Z" fill="#E84C22"></path>
+          </svg>
+          <span data-design-text-token="title-sm" class="font-headline text-title-sm font-semibold tracking-widest uppercase text-on-surface">AERONAUTICA</span>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="py-4 flex flex-col gap-5">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="px-4 mb-1.5 text-label-sm font-semibold uppercase tracking-widest text-muted">MARKETPLACE</span>
+            <a href="#overview" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">dashboard</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Overview</span>
+            </a>
+            <a href="#explore-liveries" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">explore</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Explore Liveries</span>
+            </a>
+            <a href="#my-liveries" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">flight_takeoff</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">My Liveries</span>
+            </a>
+            <a href="#aircraft-catalog" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">airlines</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Aircraft Catalog</span>
+            </a>
+            <a href="#artists" aria-current="page" class="h-9 px-4 flex items-center gap-2.5 bg-nav-active border-l-2 border-accent text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;">palette</span>
+              <span data-design-text-token="label-lg" class="text-label-lg font-medium">Artists</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="px-4 mb-1.5 text-label-sm font-semibold uppercase tracking-widest text-muted">TRADING</span>
+            <a href="#custom-commissions" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">design_services</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Custom Commissions</span>
+            </a>
+            <a href="#my-orders" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">receipt_long</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">My Orders</span>
+            </a>
+            <a href="#offers-negotiations" class="h-9 px-4 flex items-center justify-between border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[17px] text-muted">handshake</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Offers &amp; Negotiations</span>
+              </span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-4 h-4 px-1.5 rounded bg-primary text-on-primary font-mono text-mono-sm tabular-nums">4</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="px-4 mb-1.5 text-label-sm font-semibold uppercase tracking-widest text-muted">ACCOUNT</span>
+            <a href="#wallet" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">account_balance_wallet</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Wallet</span>
+            </a>
+            <a href="#transaction-history" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">history</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Transaction History</span>
+            </a>
+            <a href="#profile" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">person</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Profile</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="px-4 py-3 border-t border-border-hairline flex items-center justify-between gap-2">
+        <a href="#profile" class="flex items-center gap-2.5 min-w-0 hover:text-accent transition-colors">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCaSNHRdHoW4tQZlw1tsIH3KhLRlQzNea_vUQbXkvWrir41_Qs0Kfyid8xd7GBsyoz2ot_oaARyFTF1tT9XhUKCRm0nPaMOfo7Ogvo6L57nfADIcqZHMhEX8T1S1-gfGJQP6W9akg-c50DJAn0-opqHKCVz5WjTwk8F_9tE97g4RkJzRvhTE3Bc72WnUxOwXpP0JUIVSognfCxzxfAkAp6TNiDMeDzn-buXD4Bq7s-vGcszRIcM7j-Y" alt="SkylinePilot avatar" class="w-6 h-6 rounded-full object-cover border border-border-hairline shrink-0">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface truncate">@SkylinePilot</span>
+        </a>
+        <span class="material-symbols-outlined text-[15px] text-accent shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" title="Verified Artist" aria-label="Verified Artist">verified</span>
+      </div>
+    </aside>
+
+    <!-- Main Right Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Utility Bar (56px height) -->
+      <header class="sticky top-0 z-30 h-14 bg-surface-container border-b border-border-hairline px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 max-w-md">
+          <button type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded bg-surface border border-border-hairline text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]">menu</span>
+          </button>
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full">
+            <span class="material-symbols-outlined text-[16px] text-muted absolute left-3 pointer-events-none">search</span>
+            <input id="global-search" type="search" aria-label="Search liveries, aircraft models, or artists" placeholder="Search liveries, aircraft models, or artists..." class="w-full h-8 pl-9 pr-11 rounded bg-surface border border-border-hairline text-body-md text-on-surface placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+            <kbd class="absolute right-2 px-1.5 py-0.5 rounded-sm bg-surface-container text-muted font-mono text-mono-sm border border-border-hairline">⌘K</kbd>
+          </form>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="hidden sm:flex items-center h-8 rounded bg-surface border border-border-hairline divide-x divide-border-hairline font-mono text-mono-md tabular-nums" aria-label="Multi-currency wallet balances">
+            <span class="px-3 text-on-surface font-medium">R$ 24,850</span>
+            <span class="px-3 text-on-surface font-medium">4,820 WP</span>
+            <span class="px-3 text-success font-medium">$342.50</span>
+          </div>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded bg-surface border border-border-hairline text-on-surface-variant hover:text-on-surface hover:border-primary/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]">notifications</span>
+            <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-accent"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content: Artist Profile -->
+      <main class="flex-1 p-6 flex flex-col gap-5 max-w-[1440px] w-full mx-auto">
+
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-mono text-mono-md text-muted">
+          <a href="#artists" class="hover:text-on-surface transition-colors">Artists</a>
+          <span>/</span>
+          <span class="text-on-surface font-medium">@ArtistViper</span>
+        </nav>
+
+        <!-- Crisp Artist Header Card -->
+        <section class="bg-surface-container border border-border-hairline rounded p-6 flex flex-col gap-5">
+          <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5">
+            <div class="flex items-start gap-4">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBslCZsl2_WEpCIj-QVlLt3VSnMzyiBkyuYT88bU7soiS0XLP6H6HTzUc7WnRddwwp3ppSV8G8-dY6KwvgRpxp7zmiRM4OAtwFsvBgI0WL-ZEXy3JAD7hoJOYbzGk0rgu2NrdVd9bQFc7r0uJ5ZBzbhnvKYSYnJ5wYtvDqZJv3yj7tBG8G6wIcfXSMebNlMZ_Hg8iBrI8DXh3hYj7tVFTA86otcj976bhlwAJT8tsEHVoltVrHRJKMnzg" alt="@ArtistViper avatar" class="w-16 h-16 rounded-full object-cover border border-border-hairline shrink-0">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h1 data-design-text-token="headline-lg" class="font-mono text-headline-lg text-on-surface">@ArtistViper</h1>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-accent-container border border-accent/40 text-on-accent-container text-label-sm uppercase">
+                    <span class="material-symbols-outlined text-[13px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+                    <span>Verified Artist</span>
+                  </span>
+                  <span data-design-text-token="mono-sm" class="px-2 py-0.5 rounded-sm bg-surface border border-border-hairline font-mono text-mono-sm text-muted tabular-nums">ROBLOX ID: 48291044</span>
+                </div>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant max-w-2xl">Tactical military jet &amp; aerobatic demonstration livery specialist. Precision panel-line shading, custom squadron tail codes, and weathered PBR finish for Su-27 Flanker and F-22 Raptor airframes.</p>
+              </div>
+            </div>
+
+            <a href="#request-commission?artist=ArtistViper" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded bg-primary text-on-primary text-label-lg font-medium hover:bg-on-surface-variant transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">design_services</span>
+              <span>Request Commission</span>
+            </a>
+          </div>
+
+          <!-- Stats Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 border border-border-hairline rounded divide-y sm:divide-y-0 sm:divide-x divide-border-hairline bg-surface-container-low">
+            <div class="p-3.5">
+              <span class="block font-mono text-mono-sm text-muted">PUBLISHED LIVERIES</span>
+              <span class="font-mono text-mono-xl text-on-surface tabular-nums">52</span>
+            </div>
+            <div class="p-3.5">
+              <span class="block font-mono text-mono-sm text-muted">COMPLETED COMMISSIONS</span>
+              <span class="font-mono text-mono-xl text-on-surface tabular-nums">34</span>
+            </div>
+            <div class="p-3.5">
+              <span class="block font-mono text-mono-sm text-muted">TOTAL SALES</span>
+              <span class="font-mono text-mono-xl text-success tabular-nums">618</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Clean Tabs -->
+        <div class="border-b border-border-hairline flex items-center gap-6" role="tablist" aria-label="Artist profile sections">
+          <button type="button" data-tab="published" role="tab" aria-selected="true" class="profile-tab pb-3 border-b-2 border-accent text-on-surface text-label-lg font-medium transition-colors">Published Liveries (3)</button>
+          <button type="button" data-tab="commissions" role="tab" aria-selected="false" class="profile-tab pb-3 border-b-2 border-transparent text-muted hover:text-on-surface text-label-lg transition-colors">Completed Commissions Showcase (3)</button>
+        </div>
+
+        <!-- Tab Panel 1: Published Liveries (Public Catalog Grid) -->
+        <section id="tab-published" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch">
+          <!-- Card 1 -->
+          <article class="h-full bg-surface-container border border-border-hairline hover:border-primary rounded overflow-hidden flex flex-col justify-between transition-colors">
+            <div>
+              <div class="relative aspect-video w-full bg-surface-container-high border-b border-border-hairline overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC3CtryJ37dgXV7zK2ES2PVf7MWgN9AE8Wj5QYDaOWifjCXTIy3AKLhZdjWzNt1Ret7rZJ3S2149sh9V-1qMxD776rbjLNV5uPQrVrsVkIy-a6uTcGpkf29R2NtwMegYMtfpxRXjPfEdnCVETnrnrkSny_wbfMaixv4vjztdC3P4sCVI09H8NTNkqQ44wgjqWT7Cnwao6lBOaTO098aL6BRSzXGcX2i2Vw9oOxyS6Uoa_S-N76kwTkOANp-kVQ" alt="Su-27 Flanker Desert Pixel Squadron" class="w-full h-full object-cover">
+                <span data-design-text-token="mono-sm" class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-sm bg-surface-container border border-border-hairline font-mono text-mono-sm text-on-surface uppercase">SU-27 FLANKER</span>
+                <span data-design-text-token="mono-sm" class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-sm bg-surface-container border border-border-hairline font-mono text-mono-sm text-on-surface uppercase">UNLIMITED</span>
+              </div>
+              <div class="p-4 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-mono-sm text-muted">@ArtistViper</span>
+                  <span data-design-text-token="label-sm" class="text-label-sm text-on-accent-container uppercase">NEGOTIABLE</span>
+                </div>
+                <h2 data-design-text-token="title-md" class="text-title-md text-on-surface">Desert Pixel Squadron</h2>
+                <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">R$ 1,800 · <span class="text-success">320 WP</span> · $11.00</p>
+              </div>
+            </div>
+            <footer class="px-4 py-3 border-t border-border-hairline bg-surface-container-low grid grid-cols-2 gap-2.5">
+              <a href="#livery-details" class="h-8 inline-flex items-center justify-center rounded bg-primary text-on-primary text-label-md hover:bg-on-surface-variant transition-colors">View Details</a>
+              <button type="button" class="h-8 inline-flex items-center justify-center rounded bg-surface-container border border-border-hairline text-on-surface text-label-md hover:border-primary transition-colors">Make Offer</button>
+            </footer>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="h-full bg-surface-container border border-border-hairline hover:border-primary rounded overflow-hidden flex flex-col justify-between transition-colors">
+            <div>
+              <div class="relative aspect-video w-full bg-surface-container-high border-b border-border-hairline overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDHtEFVB_8p965ciQ_HTgS0v4pLEi4gf4Cx36aNmz6KIBQQ09LeAr951-vxbKvQbPlJbeyop4wiuIdmTNiIgx1DbvLbpzNJ3l3LVZD_reJo_NwFA_ZnXra1P8xbpChGMAyi8oPYKZD0vlFsFlj1az2u9YRT3o3WmQ_GvOl1LSXGPtyP6V7GPyi56J9H87sGwdzZ8CliWC3MkI5Xi9I6uUvapimrTFo_FaPc16irTB6x8OAXq3pYX5_KeUBW-b2M" alt="Su-27 Flanker Midnight Tiger Demo" class="w-full h-full object-cover">
+                <span data-design-text-token="mono-sm" class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-sm bg-surface-container border border-border-hairline font-mono text-mono-sm text-on-surface uppercase">SU-27 FLANKER</span>
+                <span data-design-text-token="mono-sm" class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-sm bg-surface-container border border-border-hairline font-mono text-mono-sm text-on-surface uppercase">UNLIMITED</span>
+              </div>
+              <div class="p-4 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-mono-sm text-muted">@ArtistViper</span>
+                  <span data-design-text-token="label-sm" class="text-label-sm text-on-accent-container uppercase">NEGOTIABLE</span>
+                </div>
+                <h2 data-design-text-token="title-md" class="text-title-md text-on-surface">Midnight Tiger Demo Team</h2>
+                <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">R$ 3,100 · <span class="text-success">560 WP</span> · $16.50</p>
+              </div>
+            </div>
+            <footer class="px-4 py-3 border-t border-border-hairline bg-surface-container-low grid grid-cols-2 gap-2.5">
+              <a href="#livery-details" class="h-8 inline-flex items-center justify-center rounded bg-primary text-on-primary text-label-md hover:bg-on-surface-variant transition-colors">View Details</a>
+              <button type="button" class="h-8 inline-flex items-center justify-center rounded bg-surface-container border border-border-hairline text-on-surface text-label-md hover:border-primary transition-colors">Make Offer</button>
+            </footer>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="h-full bg-surface-container border border-border-hairline hover:border-primary rounded overflow-hidden flex flex-col justify-between transition-colors">
+            <div>
+              <div class="relative aspect-video w-full bg-surface-container-high border-b border-border-hairline overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgwU9SkimgVf01huLJdeoxyzGvslap0MWqU4Jr1u6WyAu9PwBXzoC2zNWMXdaWtEfWwJIIqgDvWKScz552d71APZNXBximrQ1fWC6w2Gkqn3RUisQ_DUl_-n9YEoMlG77xcT0JtgKsYk_t66UO4EvayDo7BzJblymLz2m6hTJiKOHAfJB8JGvlfIKKw3An7-Wnv1cvSYe5qZ-dGVbPcLHTntHYaIYsoTBSm01TZibTAY58Cg" alt="F-22 Raptor Obsidian Stealth Squadron" class="w-full h-full object-cover">
+                <span data-design-text-token="mono-sm" class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-sm bg-surface-container border border-border-hairline font-mono text-mono-sm text-on-surface uppercase">F-22 RAPTOR</span>
+                <span data-design-text-token="mono-sm" class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-sm bg-accent text-on-accent font-mono text-mono-sm uppercase">3 OF 10 LEFT</span>
+              </div>
+              <div class="p-4 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-mono-sm text-muted">@ArtistViper</span>
+                  <span data-design-text-token="label-sm" class="text-label-sm text-muted uppercase">FIXED</span>
+                </div>
+                <h2 data-design-text-token="title-md" class="text-title-md text-on-surface">Obsidian Stealth Squadron</h2>
+                <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">R$ 3,450 · <span class="text-success">520 WP</span></p>
+              </div>
+            </div>
+            <footer class="px-4 py-3 border-t border-border-hairline bg-surface-container-low grid grid-cols-2 gap-2.5">
+              <a href="#livery-details" class="h-8 inline-flex items-center justify-center rounded bg-primary text-on-primary text-label-md hover:bg-on-surface-variant transition-colors">View Details</a>
+              <button type="button" disabled class="h-8 inline-flex items-center justify-center rounded bg-surface border border-border-hairline text-muted text-label-md opacity-60 cursor-not-allowed">Fixed Price</button>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Tab Panel 2: Completed Commissions Showcase (Read-Only Gallery without Buy Buttons) -->
+        <section id="tab-commissions" hidden class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch">
+          <article class="h-full bg-surface-container border border-border-hairline rounded overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-video w-full bg-surface-container-high border-b border-border-hairline overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1YDJsJceWlLO-vpYo-_PR7f5RgfDybLdmoLLyQAhNVqhwPHEreVwAiKGicF4qkUT8_lxRG3N9JiyOlld2Z70Jv1ggczHV94G9enEKR3TZVInwYAfvHk5PawRf2PJs4Qbpj6yfLLZL_-9A4BhgPX67IBqfxWQX235zh6RTJTt-PCEUnIkvpI-gHYrklILp9nwkI7sa1zunXop_vuEkji0Iwh0pFcyQlxVQxZL0ARFwToNra2zQAxo265fwkQ" alt="Custom Su-27 Aggressor Commission" class="w-full h-full object-cover">
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-sm bg-surface-container border border-border-hairline font-mono text-mono-sm text-on-surface uppercase">SU-27 FLANKER</span>
+                <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-sm bg-success-container border border-success/40 font-mono text-mono-sm text-success uppercase">APPROVED</span>
+              </div>
+              <div class="p-4 flex flex-col gap-1.5">
+                <h2 data-design-text-token="title-md" class="text-title-md text-on-surface">Crimson Wing 07 Custom</h2>
+                <p data-design-text-token="body-sm" class="text-body-sm text-muted">Commissioned by <span class="font-mono text-on-surface">@DeltaSquadron</span></p>
+              </div>
+            </div>
+            <footer class="px-4 py-2.5 border-t border-border-hairline bg-surface-container-low font-mono text-mono-sm text-muted">
+              PRIVATE FLEET DELIVERY · NOV 2026
+            </footer>
+          </article>
+
+          <article class="h-full bg-surface-container border border-border-hairline rounded overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-video w-full bg-surface-container-high border-b border-border-hairline overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAZ8g4ITKebQQj4x3vNRrSfVtC2PVMWRyyPIxywBzqkI4MhMC3vcoRKsgoubxLWOEVnH2hofyl0p53TMGdsOZ8eKRg5HUStn-C8LbiruaAjbGbao9FemmT3JAtHsVnI9EVvFVLiXj_tv7fKmPpX8SautknS99BDfVMTcJNVm7AYBwc4jTKxtfpX79uT15bf0KCNlRBMTFFHH8MvG0kcB00Mc6IyV3FeJPq_d7MhaMw0cLGvltU" alt="Custom Su-27 Arctic Fleet Commission" class="w-full h-full object-cover">
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-sm bg-surface-container border border-border-hairline font-mono text-mono-sm text-on-surface uppercase">SU-27 FLANKER</span>
+                <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-sm bg-success-container border border-success/40 font-mono text-mono-sm text-success uppercase">APPROVED</span>
+              </div>
+              <div class="p-4 flex flex-col gap-1.5">
+                <h2 data-design-text-token="title-md" class="text-title-md text-on-surface">Polaris Interceptor 14</h2>
+                <p data-design-text-token="body-sm" class="text-body-sm text-muted">Commissioned by <span class="font-mono text-on-surface">@NordicAirWing</span></p>
+              </div>
+            </div>
+            <footer class="px-4 py-2.5 border-t border-border-hairline bg-surface-container-low font-mono text-mono-sm text-muted">
+              PRIVATE FLEET DELIVERY · OCT 2026
+            </footer>
+          </article>
+
+          <article class="h-full bg-surface-container border border-border-hairline rounded overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-video w-full bg-surface-container-high border-b border-border-hairline overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgwU9SkimgVf01huLJdeoxyzGvslap0MWqU4Jr1u6WyAu9PwBXzoC2zNWMXdaWtEfWwJIIqgDvWKScz552d71APZNXBximrQ1fWC6w2Gkqn3RUisQ_DUl_-n9YEoMlG77xcT0JtgKsYk_t66UO4EvayDo7BzJblymLz2m6hTJiKOHAfJB8JGvlfIKKw3An7-Wnv1cvSYe5qZ-dGVbPcLHTntHYaIYsoTBSm01TZibTAY58Cg" alt="Custom F-22 Nighthawk Commission" class="w-full h-full object-cover">
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-sm bg-surface-container border border-border-hairline font-mono text-mono-sm text-on-surface uppercase">F-22 RAPTOR</span>
+                <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-sm bg-success-container border border-success/40 font-mono text-mono-sm text-success uppercase">APPROVED</span>
+              </div>
+              <div class="p-4 flex flex-col gap-1.5">
+                <h2 data-design-text-token="title-md" class="text-title-md text-on-surface">Nighthawk Squadron Pack</h2>
+                <p data-design-text-token="body-sm" class="text-body-sm text-muted">Commissioned by <span class="font-mono text-on-surface">@ApexFlight</span></p>
+              </div>
+            </div>
+            <footer class="px-4 py-2.5 border-t border-border-hairline bg-surface-container-low font-mono text-mono-sm text-muted">
+              PRIVATE FLEET DELIVERY · SEP 2026
+            </footer>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.profile-tab');
+      const pub = document.getElementById('tab-published');
+      const comm = document.getElementById('tab-commissions');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.getAttribute('data-tab');
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('border-accent', 'text-on-surface', 'font-medium');
+            t.classList.add('border-transparent', 'text-muted');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.remove('border-transparent', 'text-muted');
+          tab.classList.add('border-accent', 'text-on-surface', 'font-medium');
+
+          if (target === 'published') {
+            pub.hidden = false;
+            comm.hidden = true;
+          } else {
+            pub.hidden = true;
+            comm.hidden = false;
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

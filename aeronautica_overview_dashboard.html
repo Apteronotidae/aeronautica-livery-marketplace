@@ -1,0 +1,721 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AERONAUTICA — Overview Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#111315',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F7F6F2',
+        'on-primary-container': '#111315',
+        'accent': '#E84C22',
+        'on-accent': '#111315',
+        'accent-container': '#FFF1EC',
+        'on-accent-container': '#9A2B0C',
+        'secondary': '#15803D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#ECFDF3',
+        'on-secondary-container': '#15803D',
+        'surface': '#F7F6F2',
+        'on-surface': '#111315',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FAF9F6',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F0EFE9',
+        'surface-container-highest': '#E8E6DF',
+        'nav-active': '#F7F6F2',
+        'border-hairline': '#E2E0D8',
+        'chart-grid': '#ECEAE4',
+        'on-surface-variant': '#373B42',
+        'muted': '#5C626B',
+        'outline': '#C9C6BC',
+        'outline-variant': '#E2E0D8',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF3',
+        'on-success-container': '#15803D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '4px',
+        'xl': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-xl': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'mono-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (min-width: 1024px) {
+      .sidebar-rail {
+        width: 230px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent/20 selection:text-on-surface">
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar (230px width, Pure White #FFFFFF, 1px right border #E2E0D8) -->
+    <aside class="sidebar-rail hidden lg:flex lg:flex-col lg:shrink-0 bg-surface-container border-r border-border-hairline min-h-[1024px] justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <!-- Top Wordmark (56px height) -->
+        <div class="h-14 px-4 border-b border-border-hairline flex items-center gap-2.5">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 19L10.5 4H14.5L12 19H5Z" fill="#111315"></path>
+            <path d="M14.5 14L19 19H14.5V14Z" fill="#E84C22"></path>
+          </svg>
+          <span data-design-text-token="title-sm" class="font-headline text-title-sm font-bold tracking-widest uppercase text-on-surface">AERONAUTICA</span>
+        </div>
+
+        <!-- Navigation Links (36px row height) -->
+        <nav aria-label="Primary Navigation" class="py-4 flex flex-col gap-5">
+          <!-- MARKETPLACE -->
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="px-4 mb-1.5 text-label-sm font-semibold uppercase tracking-widest text-muted">MARKETPLACE</span>
+            <a href="#overview" aria-current="page" class="h-9 px-4 flex items-center gap-2.5 bg-nav-active border-l-2 border-accent text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;">dashboard</span>
+              <span data-design-text-token="label-lg" class="text-label-lg font-semibold">Overview</span>
+            </a>
+            <a href="#explore-liveries" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">explore</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Explore Liveries</span>
+            </a>
+            <a href="#my-liveries" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">flight_takeoff</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">My Liveries</span>
+            </a>
+            <a href="#aircraft-catalog" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">airlines</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Aircraft Catalog</span>
+            </a>
+            <a href="#artists" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">palette</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Artists</span>
+            </a>
+          </div>
+
+          <!-- TRADING -->
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="px-4 mb-1.5 text-label-sm font-semibold uppercase tracking-widest text-muted">TRADING</span>
+            <a href="#custom-commissions" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">design_services</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Custom Commissions</span>
+            </a>
+            <a href="#my-orders" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">receipt_long</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">My Orders</span>
+            </a>
+            <a href="#offers-negotiations" class="h-9 px-4 flex items-center justify-between border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[17px] text-muted">handshake</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Offers &amp; Negotiations</span>
+              </span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-4 h-4 px-1.5 rounded bg-primary text-on-primary font-mono text-mono-sm tabular-nums">4</span>
+            </a>
+          </div>
+
+          <!-- ACCOUNT -->
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="px-4 mb-1.5 text-label-sm font-semibold uppercase tracking-widest text-muted">ACCOUNT</span>
+            <a href="#wallet" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">account_balance_wallet</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Wallet</span>
+            </a>
+            <a href="#transaction-history" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">history</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Transaction History</span>
+            </a>
+            <a href="#profile" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">person</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Profile</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Bottom Anchored User Row -->
+      <div class="px-4 py-3 border-t border-border-hairline flex items-center justify-between gap-2">
+        <a href="#profile" class="flex items-center gap-2.5 min-w-0 hover:text-accent transition-colors">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCaSNHRdHoW4tQZlw1tsIH3KhLRlQzNea_vUQbXkvWrir41_Qs0Kfyid8xd7GBsyoz2ot_oaARyFTF1tT9XhUKCRm0nPaMOfo7Ogvo6L57nfADIcqZHMhEX8T1S1-gfGJQP6W9akg-c50DJAn0-opqHKCVz5WjTwk8F_9tE97g4RkJzRvhTE3Bc72WnUxOwXpP0JUIVSognfCxzxfAkAp6TNiDMeDzn-buXD4Bq7s-vGcszRIcM7j-Y" alt="SkylinePilot avatar" class="w-6 h-6 rounded-full object-cover border border-border-hairline shrink-0">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface truncate">@SkylinePilot</span>
+        </a>
+        <span class="material-symbols-outlined text-[15px] text-accent shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" title="Verified Artist" aria-label="Verified Artist">verified</span>
+      </div>
+    </aside>
+
+    <!-- Main Right Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Utility Bar (56px height, Pure White #FFFFFF, 1px bottom border #E2E0D8) -->
+      <header class="sticky top-0 z-30 h-14 bg-surface-container border-b border-border-hairline px-6 flex items-center justify-between gap-4">
+        <!-- Left: Mobile Menu + Search Input on #F7F6F2 fill -->
+        <div class="flex items-center gap-3 flex-1 max-w-md">
+          <button type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded bg-surface border border-border-hairline text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]">menu</span>
+          </button>
+
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full">
+            <span class="material-symbols-outlined text-[16px] text-muted absolute left-3 pointer-events-none">search</span>
+            <input id="global-search" type="search" aria-label="Search liveries, aircraft models, or artists" placeholder="Search liveries, aircraft models, or artists..." class="w-full h-8 pl-9 pr-11 rounded bg-surface border border-border-hairline text-body-md text-on-surface placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+            <kbd class="absolute right-2 px-1.5 py-0.5 rounded-sm bg-surface-container text-muted font-mono text-mono-sm border border-border-hairline">⌘K</kbd>
+          </form>
+        </div>
+
+        <!-- Right: Monospace Wallet Bar + Minimal Notification Bell -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="hidden sm:flex items-center h-8 rounded bg-surface border border-border-hairline divide-x divide-border-hairline font-mono text-mono-md tabular-nums" aria-label="Multi-currency wallet balances">
+            <span class="px-3 text-on-surface font-medium">R$ 24,850</span>
+            <span class="px-3 text-on-surface font-medium">4,820 WP</span>
+            <span class="px-3 text-success font-medium">$342.50</span>
+          </div>
+
+          <!-- Notification Bell -->
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded bg-surface border border-border-hairline text-on-surface-variant hover:text-on-surface hover:border-primary/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]">notifications</span>
+            <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-accent"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content ("Overview") -->
+      <main class="flex-1 p-6 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+
+        <!-- 1. Page Header -->
+        <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex flex-col gap-0.5">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Overview</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-muted">Welcome back, <span class="font-mono text-on-surface">@SkylinePilot</span></p>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded bg-surface-container border border-border-hairline text-on-surface hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="text-label-lg font-medium">Request Commission</span>
+            </button>
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded bg-primary text-on-primary hover:bg-on-surface-variant focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="text-label-lg font-semibold">Explore Liveries</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2. Unified KPI Strip (4 equal columns inside a single white bordered container with 1px vertical dividers) -->
+        <section aria-label="Marketplace KPI Summary" class="bg-surface-container border border-border-hairline rounded grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border-hairline">
+          <!-- KPI 1: TOTAL PURCHASES -->
+          <div class="p-4 flex flex-col justify-between gap-2">
+            <span data-design-text-token="label-sm" class="text-label-sm uppercase tracking-wider text-muted">TOTAL PURCHASES</span>
+            <p data-design-text-token="mono-xl" class="font-mono text-mono-xl text-on-surface tabular-nums">R$ 18,450</p>
+            <p data-design-text-token="mono-md" class="font-mono text-mono-md text-muted tabular-nums">1,240 WP · $64.50 Cash · 14 orders</p>
+          </div>
+
+          <!-- KPI 2: TOTAL SALES -->
+          <div class="p-4 flex flex-col justify-between gap-2">
+            <span data-design-text-token="label-sm" class="text-label-sm uppercase tracking-wider text-muted">TOTAL SALES</span>
+            <p data-design-text-token="mono-xl" class="font-mono text-mono-xl text-on-surface tabular-nums">R$ 42,900</p>
+            <p data-design-text-token="mono-md" class="font-mono text-mono-md text-muted tabular-nums">3,150 WP · $218.00 Cash · <span class="text-success font-medium">+18.4%</span></p>
+          </div>
+
+          <!-- KPI 3: ACTIVE COMMISSIONS -->
+          <div class="p-4 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="text-label-sm uppercase tracking-wider text-muted">ACTIVE COMMISSIONS</span>
+              <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-sm bg-accent-container border border-accent/40 text-on-accent-container text-label-sm uppercase">IN PROGRESS</span>
+            </div>
+            <p data-design-text-token="mono-xl" class="font-mono text-mono-xl text-on-surface tabular-nums">03</p>
+            <a href="#custom-commissions" data-design-text-token="label-md" class="text-label-md text-on-surface hover:text-accent transition-colors">Open queue →</a>
+          </div>
+
+          <!-- KPI 4: PENDING OFFERS -->
+          <div class="p-4 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="text-label-sm uppercase tracking-wider text-muted">PENDING OFFERS</span>
+              <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-sm bg-accent text-on-accent text-label-sm uppercase">2 NEED ACTION</span>
+            </div>
+            <p data-design-text-token="mono-xl" class="font-mono text-mono-xl text-on-surface tabular-nums">04</p>
+            <a href="#offers-negotiations" data-design-text-token="label-md" class="text-label-md text-on-accent-container hover:underline">Review offers →</a>
+          </div>
+        </section>
+
+        <!-- 3. Middle Row (65% / 35% split) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Left White Panel (65% -> 8 cols): Trading Volume -->
+          <article class="lg:col-span-8 bg-surface-container border border-border-hairline rounded flex flex-col justify-between">
+            <header class="px-5 py-3.5 border-b border-border-hairline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Trading Volume</h2>
+                <span id="chart-peak-readout" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-accent-container tabular-nums">DEC: R$ 12,400</span>
+              </div>
+              <!-- Segmented Currency Tabs -->
+              <div class="inline-flex items-center rounded bg-surface border border-border-hairline p-0.5 shrink-0" role="tablist" aria-label="Select currency scale">
+                <button type="button" data-currency="robux" class="currency-tab px-2.5 py-1 rounded-sm bg-surface-container text-on-surface border border-border-hairline font-mono text-mono-sm transition-colors">Robux R$</button>
+                <button type="button" data-currency="wp" class="currency-tab px-2.5 py-1 rounded-sm text-muted hover:text-on-surface font-mono text-mono-sm transition-colors">Wingz Point</button>
+                <button type="button" data-currency="cash" class="currency-tab px-2.5 py-1 rounded-sm text-muted hover:text-on-surface font-mono text-mono-sm transition-colors">Cash</button>
+              </div>
+            </header>
+
+            <!-- Clean Single-Line Area Chart in Aviation Orange (#E84C22) over #ECEAE4 gridlines -->
+            <div class="p-5">
+              <svg id="volume-chart" viewBox="0 0 720 210" class="w-full h-52 overflow-visible" role="img" aria-label="Monthly trading volume area chart">
+                <defs>
+                  <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#E84C22" stop-opacity="0.16"></stop>
+                    <stop offset="100%" stop-color="#E84C22" stop-opacity="0.0"></stop>
+                  </linearGradient>
+                </defs>
+
+                <!-- Subtle #ECEAE4 Horizontal Gridlines -->
+                <g stroke="#ECEAE4" stroke-width="1">
+                  <line x1="52" y1="20" x2="704" y2="20"></line>
+                  <line x1="52" y1="73" x2="704" y2="73"></line>
+                  <line x1="52" y1="127" x2="704" y2="127"></line>
+                  <line x1="52" y1="180" x2="704" y2="180"></line>
+                </g>
+
+                <!-- Y-Axis Numeric Ticks -->
+                <g id="y-axis-ticks" fill="#5C626B" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="end">
+                  <text x="44" y="24">15k</text>
+                  <text x="44" y="77">10k</text>
+                  <text x="44" y="131">5k</text>
+                  <text x="44" y="184">0</text>
+                </g>
+
+                <!-- Area Fill & Stroke Line -->
+                <path id="chart-area" d="M 60 128 L 188 110 L 316 92 L 444 98 L 572 64 L 696 47 L 696 180 L 60 180 Z" fill="url(#areaGrad)"></path>
+                <path id="chart-line" d="M 60 128 L 188 110 L 316 92 L 444 98 L 572 64 L 696 47" fill="none" stroke="#E84C22" stroke-width="2" stroke-linejoin="round"></path>
+
+                <!-- Data Points -->
+                <g id="chart-points" fill="#FFFFFF" stroke="#E84C22" stroke-width="2">
+                  <circle cx="60" cy="128" r="3.5"></circle>
+                  <circle cx="188" cy="110" r="3.5"></circle>
+                  <circle cx="316" cy="92" r="3.5"></circle>
+                  <circle cx="444" cy="98" r="3.5"></circle>
+                  <circle cx="572" cy="64" r="3.5"></circle>
+                  <circle cx="696" cy="47" r="4" fill="#E84C22"></circle>
+                </g>
+
+                <!-- X-Axis Months -->
+                <g fill="#5C626B" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">
+                  <text x="60" y="200">JUL</text>
+                  <text x="188" y="200">AUG</text>
+                  <text x="316" y="200">SEP</text>
+                  <text x="444" y="200">OCT</text>
+                  <text x="572" y="200">NOV</text>
+                  <text x="696" y="200" fill="#111315" font-weight="600">DEC</text>
+                </g>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Right White Panel (35% -> 4 cols): Live Activity -->
+          <article class="lg:col-span-4 bg-surface-container border border-border-hairline rounded flex flex-col">
+            <header class="px-5 py-3.5 border-b border-border-hairline flex items-center justify-between gap-2">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Live Activity</h2>
+              <a href="#transaction-history" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface hover:text-accent transition-colors">LOG →</a>
+            </header>
+
+            <ul class="flex-1 flex flex-col divide-y divide-border-hairline">
+              <li class="px-5 py-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+                  <div class="min-w-0">
+                    <p data-design-text-token="body-md" class="text-body-md text-on-surface truncate">Offer from @ValkyrieAir · Su-27</p>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-accent-container tabular-nums">350 WP</span>
+                  </div>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted tabular-nums shrink-0">12m</span>
+              </li>
+
+              <li class="px-5 py-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                  <div class="min-w-0">
+                    <p data-design-text-token="body-md" class="text-body-md text-on-surface truncate">WIP v2 uploaded · Concorde</p>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">@AeroAtelier</span>
+                  </div>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted tabular-nums shrink-0">1h</span>
+              </li>
+
+              <li class="px-5 py-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+                  <div class="min-w-0">
+                    <p data-design-text-token="body-md" class="text-body-md text-on-surface truncate">Order delivered · B747-400F</p>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">R$ 4,100</span>
+                  </div>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted tabular-nums shrink-0">4h</span>
+              </li>
+
+              <li class="px-5 py-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+                  <div class="min-w-0">
+                    <p data-design-text-token="body-md" class="text-body-md text-on-surface truncate">Sale settled · Cessna 172</p>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">+$28.00</span>
+                  </div>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted tabular-nums shrink-0">1d</span>
+              </li>
+
+              <li class="px-5 py-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                  <div class="min-w-0">
+                    <p data-design-text-token="body-md" class="text-body-md text-on-surface truncate">Commission brief accepted</p>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">@KestrelWorks</span>
+                  </div>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted tabular-nums shrink-0">2d</span>
+              </li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- 4. Bottom Row: Featured Liveries (4-column spec-sheet grid) -->
+        <section class="flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-4">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Featured Liveries</h2>
+            <a href="#explore-liveries" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface hover:text-accent transition-colors">VIEW ALL →</a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+            <!-- Card 1: CONCORDE -->
+            <a href="#livery-concorde" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-container border border-border-hairline hover:border-primary rounded overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change">
+              <div>
+                <div class="relative aspect-video w-full bg-surface-container-high overflow-hidden border-b border-border-hairline">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQR0zzg9ItQjAhK5yOa5RMgG6O3m43j2QRNoWey284ZLBGUklGr20GHwLN5Fvted1VaDCX65r39VZLgZw7KlAh8bDLAEDfDB0sE1hx14fdVxZKv_n3UCWWHDiS8O68KvNovfe2DdPvSudeKOyUtflcn39XD1gJEZMnQncAnwcqw7t5HylV2qd1M5vC224ssPoQO4UmpfxbyLJRcx-mogidXwPjhHZBmeqzQbQG16w5YkaanUmdHJec" alt="Concorde British Airways Landor Gold livery" class="w-full h-full object-cover">
+                  <span data-design-text-token="mono-sm" class="absolute top-2 left-2 px-1.5 py-0.5 rounded-sm bg-surface-container border border-border-hairline font-mono text-mono-sm text-on-surface uppercase">CONCORDE</span>
+                </div>
+                <div class="p-3.5 flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">@AeroAtelier</span>
+                    <span data-design-text-token="label-sm" class="text-label-sm text-on-accent-container uppercase">NEGOTIABLE</span>
+                  </div>
+                  <h3 data-design-text-token="title-sm" class="text-title-sm text-on-surface group-hover:text-accent transition-colors">British Airways Landor Gold</h3>
+                </div>
+              </div>
+              <div class="px-3.5 py-2.5 border-t border-border-hairline bg-surface-container-low">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">R$ 3,200 · <span class="text-success">480 WP</span> · $18.00</span>
+              </div>
+            </a>
+
+            <!-- Card 2: SU-27 FLANKER -->
+            <a href="#livery-su27" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-container border border-border-hairline hover:border-primary rounded overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change">
+              <div>
+                <div class="relative aspect-video w-full bg-surface-container-high overflow-hidden border-b border-border-hairline">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAZ8g4ITKebQQj4x3vNRrSfVtC2PVMWRyyPIxywBzqkI4MhMC3vcoRKsgoubxLWOEVnH2hofyl0p53TMGdsOZ8eKRg5HUStn-C8LbiruaAjbGbao9FemmT3JAtHsVnI9EVvFVLiXj_tv7fKmPpX8SautknS99BDfVMTcJNVm7AYBwc4jTKxtfpX79uT15bf0KCNlRBMTFFHH8MvG0kcB00Mc6IyV3FeJPq_d7MhaMw0cLGvltU" alt="Su-27 Flanker Arctic Splinter V2 livery" class="w-full h-full object-cover">
+                  <span data-design-text-token="mono-sm" class="absolute top-2 left-2 px-1.5 py-0.5 rounded-sm bg-surface-container border border-border-hairline font-mono text-mono-sm text-on-surface uppercase">SU-27 FLANKER</span>
+                </div>
+                <div class="p-3.5 flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">@KestrelWorks</span>
+                    <span data-design-text-token="label-sm" class="text-label-sm text-on-accent-container uppercase">NEGOTIABLE</span>
+                  </div>
+                  <h3 data-design-text-token="title-sm" class="text-title-sm text-on-surface group-hover:text-accent transition-colors">Arctic Splinter V2</h3>
+                </div>
+              </div>
+              <div class="px-3.5 py-2.5 border-t border-border-hairline bg-surface-container-low">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">R$ 2,650 · <span class="text-success">390 WP</span> · $14.50</span>
+              </div>
+            </a>
+
+            <!-- Card 3: B747-400F -->
+            <a href="#livery-747" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-container border border-border-hairline hover:border-primary rounded overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change">
+              <div>
+                <div class="relative aspect-video w-full bg-surface-container-high overflow-hidden border-b border-border-hairline">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAv-uABbZaUJkEfyFlsugTAJw5EUvF-VYA9Xww5Y5filD1ezPfE1kTFWuWorfT8zPN3gwBDB6TElPsvcQXA54KXCRM-cRxe6qPxL9u33YUnHgpa_3uSWZVs_EhcgWFnLiRPy-1u__7XVzuxg1GAEOJ8CRjzk6vEKOQ1M0-xQ79cixD7pe09On72abnRDHKCcefGZegi75SgKd793XQm9L1BH2ydZmyjeiJhxeIYiBN-aYoG" alt="B747-400F Polaris Cargo Midnight livery" class="w-full h-full object-cover">
+                  <span data-design-text-token="mono-sm" class="absolute top-2 left-2 px-1.5 py-0.5 rounded-sm bg-surface-container border border-border-hairline font-mono text-mono-sm text-on-surface uppercase">B747-400F</span>
+                </div>
+                <div class="p-3.5 flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">@StratosDesign</span>
+                    <span data-design-text-token="label-sm" class="text-label-sm text-on-accent-container uppercase">NEGOTIABLE</span>
+                  </div>
+                  <h3 data-design-text-token="title-sm" class="text-title-sm text-on-surface group-hover:text-accent transition-colors">Polaris Cargo Midnight</h3>
+                </div>
+              </div>
+              <div class="px-3.5 py-2.5 border-t border-border-hairline bg-surface-container-low">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">R$ 4,100 · <span class="text-success">610 WP</span> · $24.00</span>
+              </div>
+            </a>
+
+            <!-- Card 4: CESSNA 172 -->
+            <a href="#livery-cessna" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-container border border-border-hairline hover:border-primary rounded overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change">
+              <div>
+                <div class="relative aspect-video w-full bg-surface-container-high overflow-hidden border-b border-border-hairline">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBpYRo7aNh66BmYgJDI0dF5ZB9hkYRO8530bTmM2bsIwPfiy-AMBrowx1_anMBhVFx6dXxpGY0-_1jeZDsdRJ3iCd_LWak25RZHSzbvLzNSgAwGgaahDppHvSooKah6KOejiI2_QEDONSSbPdPPUwvo5UapEv62mliyDGiIuRZYiBpXRTAkVceFPjcRHH18Z8OZ5_D6CRow6bCaZdScF2bCDkcX5ampZieqCfLilSHlW3jmdGtS9A" alt="Cessna 172 AeroClub Coastal Stripe livery" class="w-full h-full object-cover">
+                  <span data-design-text-token="mono-sm" class="absolute top-2 left-2 px-1.5 py-0.5 rounded-sm bg-surface-container border border-border-hairline font-mono text-mono-sm text-on-surface uppercase">CESSNA 172</span>
+                </div>
+                <div class="p-3.5 flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">@NimbusStudio</span>
+                    <span data-design-text-token="label-sm" class="text-label-sm text-muted uppercase">FIXED</span>
+                  </div>
+                  <h3 data-design-text-token="title-sm" class="text-title-sm text-on-surface group-hover:text-accent transition-colors">AeroClub Coastal Stripe</h3>
+                </div>
+              </div>
+              <div class="px-3.5 py-2.5 border-t border-border-hairline bg-surface-container-low">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">R$ 950 · <span class="text-success">140 WP</span> · $6.00</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- 5. Bottom 2-Column Strip: Popular Aircraft & Verified Artists -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Popular Aircraft -->
+          <article class="lg:col-span-5 bg-surface-container border border-border-hairline rounded flex flex-col">
+            <header class="px-5 py-3 border-b border-border-hairline flex items-center justify-between">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Popular Aircraft</h2>
+              <a href="#aircraft-catalog" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface hover:text-accent transition-colors">CATALOG →</a>
+            </header>
+            <div class="p-4 flex flex-wrap gap-2">
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="px-2.5 py-1.5 rounded bg-surface border border-border-hairline hover:border-primary text-on-surface font-mono text-mono-sm transition-colors">SU-27 FLANKER <span class="text-muted ml-1">142</span></button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="px-2.5 py-1.5 rounded bg-surface border border-border-hairline hover:border-primary text-on-surface font-mono text-mono-sm transition-colors">CONCORDE <span class="text-muted ml-1">98</span></button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="px-2.5 py-1.5 rounded bg-surface border border-border-hairline hover:border-primary text-on-surface font-mono text-mono-sm transition-colors">B747-400F <span class="text-muted ml-1">116</span></button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="px-2.5 py-1.5 rounded bg-surface border border-border-hairline hover:border-primary text-on-surface font-mono text-mono-sm transition-colors">CESSNA 172 <span class="text-muted ml-1">84</span></button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="px-2.5 py-1.5 rounded bg-surface border border-border-hairline hover:border-primary text-on-surface font-mono text-mono-sm transition-colors">F-22 RAPTOR <span class="text-muted ml-1">73</span></button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="px-2.5 py-1.5 rounded bg-surface border border-border-hairline hover:border-primary text-on-surface font-mono text-mono-sm transition-colors">A350-900 <span class="text-muted ml-1">69</span></button>
+            </div>
+          </article>
+
+          <!-- Verified Artists -->
+          <article class="lg:col-span-7 bg-surface-container border border-border-hairline rounded flex flex-col">
+            <header class="px-5 py-3 border-b border-border-hairline flex items-center justify-between">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Verified Artists</h2>
+              <a href="#artists" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface hover:text-accent transition-colors">DIRECTORY →</a>
+            </header>
+            <ul class="divide-y divide-border-hairline">
+              <li class="px-5 py-2.5 flex items-center justify-between gap-4 hover:bg-surface-container-low transition-colors">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5cP4yBeF6RqHDXn_8yss57-wjU1htNwLZcx-ylcBcGXyD8couA77M9cJQRQ1knLui8qIg9gkioano2Hki_or-oWi8ZPfL_Kyc973S4T1OL7CtLFhHv7-Mdc40ph8IZdZubBprgfadRC2PQxCaqhGUbbUCSef72ZGvDmBrmTc6kYNBDBUa49QDuDxSojgqVWvN9iFH7st16cECOhQUBo1lVR1PxkPjzRKJjxbVp-VEBrJh19IbBFr2" alt="@AeroAtelier" class="w-7 h-7 rounded-full object-cover border border-border-hairline shrink-0">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface font-medium">@AeroAtelier</span>
+                  <span class="material-symbols-outlined text-[14px] text-accent shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" title="Verified">verified</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-muted hidden sm:inline">Supersonic &amp; Heritage</span>
+                </div>
+                <div class="flex items-center gap-4 font-mono text-mono-sm tabular-nums shrink-0">
+                  <span class="text-on-surface-variant">48 liveries</span>
+                  <span class="text-on-surface font-medium">4.9 ★</span>
+                </div>
+              </li>
+
+              <li class="px-5 py-2.5 flex items-center justify-between gap-4 hover:bg-surface-container-low transition-colors">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBslCZsl2_WEpCIj-QVlLt3VSnMzyiBkyuYT88bU7soiS0XLP6H6HTzUc7WnRddwwp3ppSV8G8-dY6KwvgRpxp7zmiRM4OAtwFsvBgI0WL-ZEXy3JAD7hoJOYbzGk0rgu2NrdVd9bQFc7r0uJ5ZBzbhnvKYSYnJ5wYtvDqZJv3yj7tBG8G6wIcfXSMebNlMZ_Hg8iBrI8DXh3hYj7tVFTA86otcj976bhlwAJT8tsEHVoltVrHRJKMnzg" alt="@KestrelWorks" class="w-7 h-7 rounded-full object-cover border border-border-hairline shrink-0">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface font-medium">@KestrelWorks</span>
+                  <span class="material-symbols-outlined text-[14px] text-accent shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" title="Verified">verified</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-muted hidden sm:inline">Tactical &amp; Military</span>
+                </div>
+                <div class="flex items-center gap-4 font-mono text-mono-sm tabular-nums shrink-0">
+                  <span class="text-on-surface-variant">36 liveries</span>
+                  <span class="text-on-surface font-medium">4.9 ★</span>
+                </div>
+              </li>
+
+              <li class="px-5 py-2.5 flex items-center justify-between gap-4 hover:bg-surface-container-low transition-colors">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCEWLtOi8mNV-coboUegeiBirNxboC66IiLwFiyq6L43whjcxOh3uJopAbThxHbbcpUumhq3jganfbfIieM4KVWNhCJAYVjtTg9E31FLklsf1VsTux9bxtmEXuo0dWYk9Vryf0iI5zxcNw56h76IwDoZa9gXQlwKc1oBonjO3PFaaKIcr2GjD7gMX4yiTB3RK6025755jyNTtql414-Tx8tjvrPjXIscKEouRMyzpdSeHNXgsDg-M-P" alt="@StratosDesign" class="w-7 h-7 rounded-full object-cover border border-border-hairline shrink-0">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface font-medium">@StratosDesign</span>
+                  <span class="material-symbols-outlined text-[14px] text-accent shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" title="Verified">verified</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-muted hidden sm:inline">Heavy Cargo &amp; Airliners</span>
+                </div>
+                <div class="flex items-center gap-4 font-mono text-mono-sm tabular-nums shrink-0">
+                  <span class="text-on-surface-variant">62 liveries</span>
+                  <span class="text-on-surface font-medium">5.0 ★</span>
+                </div>
+              </li>
+            </ul>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const seriesData = {
+        robux: {
+          readout: 'DEC: R$ 12,400',
+          color: '#E84C22',
+          ticks: ['15k', '10k', '5k', '0'],
+          points: [
+            { x: 60, y: 128 },
+            { x: 188, y: 110 },
+            { x: 316, y: 92 },
+            { x: 444, y: 98 },
+            { x: 572, y: 64 },
+            { x: 696, y: 47 }
+          ]
+        },
+        wp: {
+          readout: 'DEC: 1,180 WP',
+          color: '#15803D',
+          ticks: ['1.5k', '1.0k', '500', '0'],
+          points: [
+            { x: 60, y: 142 },
+            { x: 188, y: 124 },
+            { x: 316, y: 112 },
+            { x: 444, y: 88 },
+            { x: 572, y: 74 },
+            { x: 696, y: 54 }
+          ]
+        },
+        cash: {
+          readout: 'DEC: $94.00',
+          color: '#111315',
+          ticks: ['$150', '$100', '$50', '$0'],
+          points: [
+            { x: 60, y: 152 },
+            { x: 188, y: 138 },
+            { x: 316, y: 128 },
+            { x: 444, y: 108 },
+            { x: 572, y: 92 },
+            { x: 696, y: 80 }
+          ]
+        }
+      };
+
+      const tabs = document.querySelectorAll('.currency-tab');
+      const readoutEl = document.getElementById('chart-peak-readout');
+      const ticksGroup = document.getElementById('y-axis-ticks');
+      const areaEl = document.getElementById('chart-area');
+      const lineEl = document.getElementById('chart-line');
+      const pointsGroup = document.getElementById('chart-points');
+      const gradStops = document.querySelectorAll('#areaGrad stop');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const key = tab.getAttribute('data-currency');
+          const cfg = seriesData[key];
+          if (!cfg) return;
+
+          tabs.forEach(function (t) {
+            t.classList.remove('bg-surface-container', 'text-on-surface', 'border', 'border-border-hairline');
+            t.classList.add('text-muted');
+          });
+          tab.classList.remove('text-muted');
+          tab.classList.add('bg-surface-container', 'text-on-surface', 'border', 'border-border-hairline');
+
+          readoutEl.textContent = cfg.readout;
+
+          const tickEls = ticksGroup.querySelectorAll('text');
+          cfg.ticks.forEach(function (label, idx) {
+            if (tickEls[idx]) tickEls[idx].textContent = label;
+          });
+
+          const linePath = cfg.points.map(function (p, i) {
+            return (i === 0 ? 'M ' : 'L ') + p.x + ' ' + p.y;
+          }).join(' ');
+          const areaPath = linePath + ' L 696 180 L 60 180 Z';
+
+          lineEl.setAttribute('d', linePath);
+          lineEl.setAttribute('stroke', cfg.color);
+          areaEl.setAttribute('d', areaPath);
+
+          gradStops.forEach(function (s) {
+            s.setAttribute('stop-color', cfg.color);
+          });
+
+          const circles = pointsGroup.querySelectorAll('circle');
+          cfg.points.forEach(function (p, i) {
+            if (circles[i]) {
+              circles[i].setAttribute('cy', p.y);
+              circles[i].setAttribute('stroke', cfg.color);
+              if (i === cfg.points.length - 1) {
+                circles[i].setAttribute('fill', cfg.color);
+              }
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

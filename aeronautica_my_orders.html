@@ -1,0 +1,598 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AERONAUTICA — My Orders</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#111315',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F7F6F2',
+        'on-primary-container': '#111315',
+        'accent': '#E84C22',
+        'on-accent': '#111315',
+        'accent-container': '#FFF1EC',
+        'on-accent-container': '#9A2B0C',
+        'secondary': '#15803D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#ECFDF3',
+        'on-secondary-container': '#15803D',
+        'surface': '#F7F6F2',
+        'on-surface': '#111315',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FAF9F6',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F0EFE9',
+        'surface-container-highest': '#E8E6DF',
+        'nav-active': '#F7F6F2',
+        'border-hairline': '#E2E0D8',
+        'chart-grid': '#ECEAE4',
+        'on-surface-variant': '#373B42',
+        'muted': '#5C626B',
+        'outline': '#C9C6BC',
+        'outline-variant': '#E2E0D8',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF3',
+        'on-success-container': '#15803D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '4px',
+        'xl': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-xl': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'mono-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (min-width: 1024px) {
+      .sidebar-rail {
+        width: 230px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent/20 selection:text-on-surface">
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar (230px width, Pure White #FFFFFF, 1px right border #E2E0D8) -->
+    <aside class="sidebar-rail hidden lg:flex lg:flex-col lg:shrink-0 bg-surface-container border-r border-border-hairline min-h-[1024px] justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-14 px-4 border-b border-border-hairline flex items-center gap-2.5">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 19L10.5 4H14.5L12 19H5Z" fill="#111315"></path>
+            <path d="M14.5 14L19 19H14.5V14Z" fill="#E84C22"></path>
+          </svg>
+          <span data-design-text-token="title-sm" class="font-headline text-title-sm tracking-widest uppercase text-on-surface">AERONAUTICA</span>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="py-4 flex flex-col gap-5">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="px-4 mb-1.5 text-label-sm font-semibold uppercase tracking-widest text-muted">MARKETPLACE</span>
+            <a href="#overview" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">dashboard</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Overview</span>
+            </a>
+            <a href="#explore-liveries" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">explore</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Explore Liveries</span>
+            </a>
+            <a href="#my-liveries" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">flight_takeoff</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">My Liveries</span>
+            </a>
+            <a href="#aircraft-catalog" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">airlines</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Aircraft Catalog</span>
+            </a>
+            <a href="#artists" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">palette</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Artists</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="px-4 mb-1.5 text-label-sm font-semibold uppercase tracking-widest text-muted">TRADING</span>
+            <a href="#custom-commissions" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">design_services</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Custom Commissions</span>
+            </a>
+            <a href="#my-orders" aria-current="page" class="h-9 px-4 flex items-center gap-2.5 bg-nav-active border-l-2 border-accent text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;">receipt_long</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">My Orders</span>
+            </a>
+            <a href="#offers-negotiations" class="h-9 px-4 flex items-center justify-between border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[17px] text-muted">handshake</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Offers &amp; Negotiations</span>
+              </span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-4 h-4 px-1.5 rounded bg-primary text-on-primary font-mono text-mono-sm tabular-nums">4</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="px-4 mb-1.5 text-label-sm font-semibold uppercase tracking-widest text-muted">ACCOUNT</span>
+            <a href="#wallet" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">account_balance_wallet</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Wallet</span>
+            </a>
+            <a href="#transaction-history" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">history</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Transaction History</span>
+            </a>
+            <a href="#profile" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">person</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Profile</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="px-4 py-3 border-t border-border-hairline flex items-center justify-between gap-2">
+        <a href="#profile" class="flex items-center gap-2.5 min-w-0 hover:text-accent transition-colors">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrARX2LNHuEOm07ovA0v8nfWiTp8uFi37yZR0XwO1RqN2qyy6olyMj5eGqn_ykCUppXb6GTwSbHc5uwvEu1Zw0h8w4fwjIFJJEcaBELMwD8r7TSKnfX1-i9PLLImNjzklBL8WGPkCio6-4A_iY7mgukx2InxgakH75qCy5nmXDt3_cn3rLcm5oG_zm4Fg9g88dzM38HIabULoqLIMNWD1ID0Ku36kz2vYhtUmhKwH2FW2pd9aIM4s2Ou" alt="SkylinePilot avatar" class="w-6 h-6 rounded-full object-cover border border-border-hairline shrink-0">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface truncate">@SkylinePilot</span>
+        </a>
+        <span class="material-symbols-outlined text-[15px] text-accent shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" title="Verified Artist" aria-label="Verified Artist">verified</span>
+      </div>
+    </aside>
+
+    <!-- Main Right Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Utility Bar (56px height) -->
+      <header class="sticky top-0 z-30 h-14 bg-surface-container border-b border-border-hairline px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 max-w-md">
+          <button type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded bg-surface border border-border-hairline text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]">menu</span>
+          </button>
+
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full">
+            <span class="material-symbols-outlined text-[16px] text-muted absolute left-3 pointer-events-none">search</span>
+            <input id="global-search" type="search" aria-label="Search liveries, aircraft models, or artists" placeholder="Search liveries, aircraft models, or artists..." class="w-full h-8 pl-9 pr-11 rounded bg-surface border border-border-hairline text-body-md text-on-surface placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+            <kbd class="absolute right-2 px-1.5 py-0.5 rounded-sm bg-surface-container text-muted font-mono text-mono-sm border border-border-hairline">⌘K</kbd>
+          </form>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="hidden sm:flex items-center h-8 rounded bg-surface border border-border-hairline divide-x divide-border-hairline font-mono text-mono-md tabular-nums" aria-label="Multi-currency wallet balances">
+            <span class="px-3 text-on-surface font-medium">R$ 24,850</span>
+            <span class="px-3 text-on-surface font-medium">4,820 WP</span>
+            <span class="px-3 text-success font-medium">$342.50</span>
+          </div>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded bg-surface border border-border-hairline text-on-surface-variant hover:text-on-surface hover:border-primary/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]">notifications</span>
+            <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-accent"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content: My Orders -->
+      <main class="flex-1 p-6 flex flex-col gap-5 max-w-[1440px] w-full mx-auto">
+
+        <!-- Header -->
+        <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">My Orders</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-muted">Independent multi-currency settlement history across purchases and artist sales.</p>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted uppercase">SOURCE: get_total_order() · livery_order_details</span>
+        </section>
+
+        <!-- Independent Multi-Currency Totals Strip (never combined) -->
+        <section aria-label="Independent currency totals" class="bg-surface-container border border-border-hairline rounded grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border-hairline">
+          <div class="p-4 flex flex-col gap-1.5">
+            <span data-design-text-token="label-sm" class="text-label-sm uppercase tracking-widest text-muted">TOTAL ROBUX (R$)</span>
+            <span id="summary-robux" data-design-text-token="mono-xl" class="font-mono text-mono-xl text-on-surface tabular-nums">R$ 18,450</span>
+            <span data-design-text-token="body-sm" class="text-body-sm text-muted">Settled via Roblox marketplace</span>
+          </div>
+          <div class="p-4 flex flex-col gap-1.5">
+            <span data-design-text-token="label-sm" class="text-label-sm uppercase tracking-widest text-muted">TOTAL WINGZ POINT (WP)</span>
+            <span id="summary-wp" data-design-text-token="mono-xl" class="font-mono text-mono-xl text-on-surface tabular-nums">4,250.00 WP</span>
+            <span data-design-text-token="body-sm" class="text-body-sm text-muted">On-platform Wingz Point ledger</span>
+          </div>
+          <div class="p-4 flex flex-col gap-1.5">
+            <span data-design-text-token="label-sm" class="text-label-sm uppercase tracking-widest text-muted">TOTAL CASH (IDR)</span>
+            <span id="summary-cash" data-design-text-token="mono-xl" class="font-mono text-mono-xl text-success tabular-nums">Rp 625.000,00</span>
+            <span data-design-text-token="body-sm" class="text-body-sm text-muted">On-platform IDR balance settlements</span>
+          </div>
+        </section>
+
+        <!-- Table + Slide-Over Drawer Split -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+
+          <!-- Left: Orders Table (8/12) -->
+          <section class="xl:col-span-8 bg-surface-container border border-border-hairline rounded flex flex-col">
+
+            <!-- Mode Tabs + Status Filter Pills -->
+            <div class="px-4 pt-3 border-b border-border-hairline flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div role="tablist" aria-label="Order role" class="flex items-center gap-6">
+                  <button type="button" role="tab" aria-selected="true" data-role-mode="buyer" class="mode-tab pb-3 border-b-2 border-accent text-on-surface text-label-lg transition-colors">
+                    <span data-design-text-token="label-lg">Purchases (As Buyer)</span>
+                  </button>
+                  <button type="button" role="tab" aria-selected="false" data-role-mode="seller" class="mode-tab pb-3 border-b-2 border-transparent text-muted hover:text-on-surface text-label-lg transition-colors">
+                    <span data-design-text-token="label-lg">Sales (As Artist/Seller)</span>
+                  </button>
+                </div>
+
+                <div class="pb-2.5 flex items-center gap-1.5 flex-wrap">
+                  <button type="button" data-status-pill="all" class="status-pill-btn h-7 px-2.5 rounded bg-primary text-on-primary font-mono text-mono-sm">All</button>
+                  <button type="button" data-status-pill="completed" class="status-pill-btn h-7 px-2.5 rounded bg-surface border border-border-hairline text-muted hover:text-on-surface font-mono text-mono-sm">completed</button>
+                  <button type="button" data-status-pill="pending_payment" class="status-pill-btn h-7 px-2.5 rounded bg-surface border border-border-hairline text-muted hover:text-on-surface font-mono text-mono-sm">pending_payment</button>
+                  <button type="button" data-status-pill="refunded" class="status-pill-btn h-7 px-2.5 rounded bg-surface border border-border-hairline text-muted hover:text-on-surface font-mono text-mono-sm">refunded</button>
+                  <button type="button" data-status-pill="disputed" class="status-pill-btn h-7 px-2.5 rounded bg-surface border border-border-hairline text-muted hover:text-on-surface font-mono text-mono-sm">disputed</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Orders Table -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-border-hairline bg-surface-container-low">
+                    <th scope="col" class="py-2.5 px-3 text-label-sm uppercase tracking-widest text-muted font-semibold">Order</th>
+                    <th scope="col" class="py-2.5 px-3 text-label-sm uppercase tracking-widest text-muted font-semibold">Livery &amp; Aircraft</th>
+                    <th scope="col" class="py-2.5 px-3 text-label-sm uppercase tracking-widest text-muted font-semibold">Counterparty</th>
+                    <th scope="col" class="py-2.5 px-2 text-label-sm uppercase tracking-widest text-muted font-semibold text-center">Qty</th>
+                    <th scope="col" class="py-2.5 px-3 text-label-sm uppercase tracking-widest text-muted font-semibold">Paid Breakdown</th>
+                    <th scope="col" class="py-2.5 px-3 text-label-sm uppercase tracking-widest text-muted font-semibold text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="orders-tbody" class="divide-y divide-border-hairline">
+
+                  <!-- Order #1001 (Selected) -->
+                  <tr class="order-row cursor-pointer bg-surface-container-low border-l-2 border-accent transition-colors" data-order-id="1001" data-role="buyer" data-status="completed" data-livery="Concorde British Airways Landor" data-aircraft="Concorde" data-buyer="@SkylinePilot" data-seller="@RunwayPainter" data-qty="1" data-robux="150 R$" data-wp="450.00 WP" data-cash="Rp 0,00" data-offer="Offer #OF-409" data-asset="9841205514">
+                    <td class="py-3 px-3 align-top">
+                      <div data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface font-medium">#1001</div>
+                      <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">12m ago</div>
+                    </td>
+                    <td class="py-3 px-3">
+                      <div class="flex items-center gap-2.5">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCN50hk-x2iRFjMgEvL1KdzRtMqqH6xnaaWhp6kJViqhw6gt2jT9N9sFsmu0SiC_Vjf72p5Do5QK89h0vfyxJMf9wUulFtYgYpGQ4UqIefiHKGwdrHr8j_mq5RU7W0MbiIm5ARzFU9BfeOV1c0dvaK9zAay1ordczyK2mq7hdlQNg56sv_snWhTnamzbo4ztCDaDCd3x4z_lB_IANem8mr-tr9ANw7QMpsdhl5LgYe4LZ3ZbGE6vjHi" alt="Concorde British Airways Landor" class="w-12 h-7 rounded-sm object-cover border border-border-hairline shrink-0">
+                        <div class="min-w-0">
+                          <div class="flex items-center gap-1.5 flex-wrap">
+                            <span data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface">Concorde BA Landor</span>
+                            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-1.5 py-0.5 rounded bg-accent-container text-on-accent-container">Bargained</span>
+                          </div>
+                          <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">Concorde</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3 px-3 font-mono text-mono-md text-on-surface">@RunwayPainter</td>
+                    <td class="py-3 px-2 text-center font-mono text-mono-md text-on-surface tabular-nums">1</td>
+                    <td class="py-3 px-3">
+                      <div class="flex flex-col gap-0.5 font-mono text-mono-sm tabular-nums">
+                        <span class="text-on-surface">150 R$</span>
+                        <span class="text-on-surface">450.00 WP</span>
+                      </div>
+                    </td>
+                    <td class="py-3 px-3 text-right">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded bg-success-container text-on-success-container">completed</span>
+                    </td>
+                  </tr>
+
+                  <!-- Order #1002 -->
+                  <tr class="order-row cursor-pointer hover:bg-surface-container-low transition-colors" data-order-id="1002" data-role="buyer" data-status="completed" data-livery="Desert Pixel Squadron" data-aircraft="Su-27 Flanker" data-buyer="@SkylinePilot" data-seller="@ArtistViper" data-qty="2" data-robux="3,600 R$" data-wp="0.00 WP" data-cash="Rp 0,00" data-offer="Direct Checkout" data-asset="9841189042">
+                    <td class="py-3 px-3 align-top">
+                      <div data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface font-medium">#1002</div>
+                      <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">3h ago</div>
+                    </td>
+                    <td class="py-3 px-3">
+                      <div class="flex items-center gap-2.5">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB58rj2-JmtldPcEjeKh7bA_aaCYLp85grYFuvFMMxT0FdgKWDXzez3Pw0urwPFb_h97uf6lA1vtcUPYpkb2nf7fB5VFUFZ6m9bu-d2PvIXCy2FabO08n_r2lUb_xC074k_MPQmPfHnshkp5lWjf0gw4njr3u2vKYcuu8IClOw6IfMhS0DTEobmOm6v1_JXoLZHvBQ_xduq-uiU5logIK-rmJQUKFpJ8lft1tEDGOwiFKT0Yqaso7LyBIRkHp0" alt="Desert Pixel Squadron" class="w-12 h-7 rounded-sm object-cover border border-border-hairline shrink-0">
+                        <div class="min-w-0">
+                          <span data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface">Desert Pixel Squadron</span>
+                          <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">Su-27 Flanker</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3 px-3 font-mono text-mono-md text-on-surface">@ArtistViper</td>
+                    <td class="py-3 px-2 text-center font-mono text-mono-md text-on-surface tabular-nums">2</td>
+                    <td class="py-3 px-3 font-mono text-mono-sm text-on-surface tabular-nums">3,600 R$</td>
+                    <td class="py-3 px-3 text-right">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded bg-success-container text-on-success-container">completed</span>
+                    </td>
+                  </tr>
+
+                  <!-- Order #1003 -->
+                  <tr class="order-row cursor-pointer hover:bg-surface-container-low transition-colors" data-order-id="1003" data-role="buyer" data-status="pending_payment" data-livery="Cargolux Retro 1995" data-aircraft="Boeing 747-400F" data-buyer="@SkylinePilot" data-seller="@StratosDesign" data-qty="1" data-robux="0 R$" data-wp="0.00 WP" data-cash="Rp 125.000,00" data-offer="Offer #OF-402" data-asset="Pending Payment">
+                    <td class="py-3 px-3 align-top">
+                      <div data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface font-medium">#1003</div>
+                      <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">1d ago</div>
+                    </td>
+                    <td class="py-3 px-3">
+                      <div class="flex items-center gap-2.5">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD3pjQlMlcmj1fnCv2R6t8wUZgHTIMBYqxLQOCPGWA-FnCKwAFWWhSIw-lk8GvnmQbNeJa2n91eyuKDbsMmqPqjnM8Gi0yQlYt1DIJsIX2h7Qfyj_HsHS9s7ijqRcIendYbR6Xl-kSMbfDCNSErQNz_kq2GgQjcvpESG80m7bXOmdUwDiUawT-vcKf5OFrt6ut2I8ingQnCWvNZ1RSt2JJH0hbNFMGYbUx7um11yWEZwZA0" alt="Cargolux Retro 1995" class="w-12 h-7 rounded-sm object-cover border border-border-hairline shrink-0">
+                        <div class="min-w-0">
+                          <div class="flex items-center gap-1.5 flex-wrap">
+                            <span data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface">Cargolux Retro 1995</span>
+                            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-1.5 py-0.5 rounded bg-accent-container text-on-accent-container">Bargained</span>
+                          </div>
+                          <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">Boeing 747-400F</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3 px-3 font-mono text-mono-md text-on-surface">@StratosDesign</td>
+                    <td class="py-3 px-2 text-center font-mono text-mono-md text-on-surface tabular-nums">1</td>
+                    <td class="py-3 px-3 font-mono text-mono-sm text-success tabular-nums">Rp 125.000,00</td>
+                    <td class="py-3 px-3 text-right">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded bg-warning-container text-on-warning-container">pending_payment</span>
+                    </td>
+                  </tr>
+
+                  <!-- Order #1004 -->
+                  <tr class="order-row cursor-pointer hover:bg-surface-container-low transition-colors" data-order-id="1004" data-role="buyer" data-status="refunded" data-livery="Arctic Splinter Camo V2" data-aircraft="Su-27 Flanker" data-buyer="@SkylinePilot" data-seller="@KestrelWorks" data-qty="1" data-robux="0 R$" data-wp="800.00 WP" data-cash="Rp 0,00" data-offer="Direct Checkout" data-asset="Revoked">
+                    <td class="py-3 px-3 align-top">
+                      <div data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface font-medium">#1004</div>
+                      <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">3d ago</div>
+                    </td>
+                    <td class="py-3 px-3">
+                      <div class="flex items-center gap-2.5">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxN6aLrmqzX9NvHs_PErmQPDF7LeUlsABDFwr23Dyy86bhh08sbeV8-M_qZiq2Q8XXr8Tll-nR3k4HWV20azQDB_kc8U_x5F9FWKRNsVhWkhZoyKjCW-4pBiT5rf6J_Q6bCMRe9Dm91iIDpdrbCjjfiVFCRuV3lVmVTxQOya1H5G4xqabW8i7aXoc6HAmmKfwLhrrswZv6lldVa_1e6vghWKKZWP0Mn8X0dLNQaPpjPWn0ZkU" alt="Arctic Splinter Camo V2" class="w-12 h-7 rounded-sm object-cover border border-border-hairline shrink-0">
+                        <div class="min-w-0">
+                          <span data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface">Arctic Splinter Camo V2</span>
+                          <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">Su-27 Flanker</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3 px-3 font-mono text-mono-md text-on-surface">@KestrelWorks</td>
+                    <td class="py-3 px-2 text-center font-mono text-mono-md text-on-surface tabular-nums">1</td>
+                    <td class="py-3 px-3 font-mono text-mono-sm text-muted tabular-nums">800.00 WP</td>
+                    <td class="py-3 px-3 text-right">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded bg-surface-container-high text-muted">refunded</span>
+                    </td>
+                  </tr>
+
+                  <!-- Order #1005 (Seller row) -->
+                  <tr hidden class="order-row cursor-pointer hover:bg-surface-container-low transition-colors" data-order-id="1005" data-role="seller" data-status="completed" data-livery="Midnight Tiger Demo Team" data-aircraft="Su-27 Flanker" data-buyer="@ViperFlight" data-seller="@SkylinePilot" data-qty="1" data-robux="0 R$" data-wp="0.00 WP" data-cash="Rp 250.000,00" data-offer="Commission #2041" data-asset="9841022819">
+                    <td class="py-3 px-3 align-top">
+                      <div data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface font-medium">#1005</div>
+                      <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">2d ago</div>
+                    </td>
+                    <td class="py-3 px-3">
+                      <div class="flex items-center gap-2.5">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8I89SvxY7lRyJFzx7E4r4cow9IIg7LBwfcc5KXuG1w317lOsWtmloJn9hu94OO-d3Rzvvo9-NQJSqGTXTY2fJl9PKXgouRkvouOoOPx4yw5JkvzllB47w7vRl86KnVkgWaMBM3_IcREdZhBYplplp0utflNtubtQcUGwSkshpD1y34eq8IkG9WvK4hyQBWFH_BalecvqPQyry6Dti4BNK1YCywaDNY6Cb0yoz_w9qakFVeymyn2wZeCTUVLYD" alt="Midnight Tiger Demo Team" class="w-12 h-7 rounded-sm object-cover border border-border-hairline shrink-0">
+                        <div class="min-w-0">
+                          <span data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface">Midnight Tiger Demo Team</span>
+                          <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">Su-27 Flanker</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3 px-3 font-mono text-mono-md text-on-surface">@ViperFlight</td>
+                    <td class="py-3 px-2 text-center font-mono text-mono-md text-on-surface tabular-nums">1</td>
+                    <td class="py-3 px-3 font-mono text-mono-sm text-success tabular-nums">Rp 250.000,00</td>
+                    <td class="py-3 px-3 text-right">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded bg-success-container text-on-success-container">completed</span>
+                    </td>
+                  </tr>
+
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Right: Order Receipt & Details Drawer (4/12) -->
+          <aside aria-label="Order Receipt &amp; Details" class="xl:col-span-4 bg-surface-container border border-border-hairline rounded p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b border-border-hairline pb-3">
+              <div>
+                <span data-design-text-token="label-sm" class="text-label-sm uppercase tracking-widest text-muted">ORDER RECEIPT &amp; DETAILS</span>
+                <h2 id="drawer-order-id" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface font-mono">Order #1001</h2>
+              </div>
+              <span id="drawer-status" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded bg-success-container text-on-success-container">completed</span>
+            </div>
+
+            <!-- Parties -->
+            <div class="grid grid-cols-2 gap-3 text-body-sm">
+              <div class="p-2.5 rounded bg-surface-container-low border border-border-hairline min-w-0">
+                <span data-design-text-token="label-sm" class="text-label-sm uppercase text-muted block">Buyer</span>
+                <span id="drawer-buyer" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface block truncate">@SkylinePilot</span>
+              </div>
+              <div class="p-2.5 rounded bg-surface-container-low border border-border-hairline min-w-0">
+                <span data-design-text-token="label-sm" class="text-label-sm uppercase text-muted block">Seller</span>
+                <span id="drawer-seller" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface block truncate">@RunwayPainter</span>
+              </div>
+            </div>
+
+            <!-- Livery Specs -->
+            <div class="flex flex-col gap-1 border-b border-border-hairline pb-3">
+              <span data-design-text-token="label-sm" class="text-label-sm uppercase text-muted">Livery &amp; Aircraft</span>
+              <span id="drawer-livery" data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface">Concorde British Airways Landor</span>
+              <div class="flex items-center justify-between text-mono-sm font-mono text-muted">
+                <span id="drawer-aircraft">Concorde</span>
+                <span id="drawer-qty">Qty: 1</span>
+              </div>
+            </div>
+
+            <!-- Unit vs Total Breakdown Per Currency -->
+            <div class="flex flex-col gap-2 border-b border-border-hairline pb-3">
+              <span data-design-text-token="label-sm" class="text-label-sm uppercase text-muted">Independent Currency Breakdown</span>
+              <div class="flex items-center justify-between font-mono text-mono-md tabular-nums">
+                <span class="text-muted">total_robux</span>
+                <span id="drawer-robux" class="text-on-surface font-medium">150 R$</span>
+              </div>
+              <div class="flex items-center justify-between font-mono text-mono-md tabular-nums">
+                <span class="text-muted">total_wingz_point</span>
+                <span id="drawer-wp" class="text-on-surface font-medium">450.00 WP</span>
+              </div>
+              <div class="flex items-center justify-between font-mono text-mono-md tabular-nums">
+                <span class="text-muted">total_cash (IDR)</span>
+                <span id="drawer-cash" class="text-success font-medium">Rp 0,00</span>
+              </div>
+              <div class="flex items-center justify-between font-mono text-mono-sm pt-1">
+                <span class="text-muted">Linked Offer / Source</span>
+                <span id="drawer-offer" class="text-on-accent-container bg-accent-container px-1.5 py-0.5 rounded">Offer #OF-409</span>
+              </div>
+            </div>
+
+            <!-- Delivered Roblox Asset Access -->
+            <div class="p-3 rounded bg-surface-container-low border border-border-hairline flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="text-label-sm uppercase text-muted">Delivered Roblox Asset</span>
+                <span class="material-symbols-outlined text-[16px] text-success">verified</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span id="drawer-asset" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">ASSET ID: 9841205514</span>
+                <button type="button" class="h-7 px-2.5 rounded bg-primary text-on-primary text-label-md hover:bg-on-surface-variant transition-colors">Copy ID</button>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const modeTabs = document.querySelectorAll('.mode-tab');
+      const statusBtns = document.querySelectorAll('.status-pill-btn');
+      const rows = document.querySelectorAll('.order-row');
+
+      let activeRole = 'buyer';
+      let activeStatus = 'all';
+
+      function filterRows() {
+        rows.forEach((row) => {
+          const roleOk = row.dataset.role === activeRole;
+          const statusOk = activeStatus === 'all' || row.dataset.status === activeStatus;
+          row.hidden = !(roleOk && statusOk);
+        });
+      }
+
+      modeTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeRole = tab.dataset.roleMode;
+          modeTabs.forEach((t) => {
+            const on = t === tab;
+            t.setAttribute('aria-selected', String(on));
+            t.className = on
+              ? 'mode-tab pb-3 border-b-2 border-accent text-on-surface text-label-lg transition-colors'
+              : 'mode-tab pb-3 border-b-2 border-transparent text-muted hover:text-on-surface text-label-lg transition-colors';
+          });
+          filterRows();
+        });
+      });
+
+      statusBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeStatus = btn.dataset.statusPill;
+          statusBtns.forEach((b) => {
+            const on = b === btn;
+            b.className = on
+              ? 'status-pill-btn h-7 px-2.5 rounded bg-primary text-on-primary font-mono text-mono-sm'
+              : 'status-pill-btn h-7 px-2.5 rounded bg-surface border border-border-hairline text-muted hover:text-on-surface font-mono text-mono-sm';
+          });
+          filterRows();
+        });
+      });
+
+      rows.forEach((row) => {
+        row.addEventListener('click', () => {
+          rows.forEach((r) => {
+            r.classList.remove('bg-surface-container-low', 'border-l-2', 'border-accent');
+          });
+          row.classList.add('bg-surface-container-low', 'border-l-2', 'border-accent');
+          document.getElementById('drawer-order-id').textContent = 'Order #' + row.dataset.orderId;
+          document.getElementById('drawer-status').textContent = row.dataset.status;
+          document.getElementById('drawer-buyer').textContent = row.dataset.buyer;
+          document.getElementById('drawer-seller').textContent = row.dataset.seller;
+          document.getElementById('drawer-livery').textContent = row.dataset.livery;
+          document.getElementById('drawer-aircraft').textContent = row.dataset.aircraft;
+          document.getElementById('drawer-qty').textContent = 'Qty: ' + row.dataset.qty;
+          document.getElementById('drawer-robux').textContent = row.dataset.robux;
+          document.getElementById('drawer-wp').textContent = row.dataset.wp;
+          document.getElementById('drawer-cash').textContent = row.dataset.cash;
+          document.getElementById('drawer-offer').textContent = row.dataset.offer;
+          document.getElementById('drawer-asset').textContent = 'ASSET ID: ' + row.dataset.asset;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

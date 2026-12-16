@@ -1,0 +1,495 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AERONAUTICA — Offers &amp; Negotiations</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#111315',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F7F6F2',
+        'on-primary-container': '#111315',
+        'accent': '#E84C22',
+        'on-accent': '#111315',
+        'accent-container': '#FFF1EC',
+        'on-accent-container': '#9A2B0C',
+        'secondary': '#15803D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#ECFDF3',
+        'on-secondary-container': '#15803D',
+        'surface': '#F7F6F2',
+        'on-surface': '#111315',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FAF9F6',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F0EFE9',
+        'surface-container-highest': '#E8E6DF',
+        'nav-active': '#F7F6F2',
+        'border-hairline': '#E2E0D8',
+        'chart-grid': '#ECEAE4',
+        'on-surface-variant': '#373B42',
+        'muted': '#5C626B',
+        'outline': '#C9C6BC',
+        'outline-variant': '#E2E0D8',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF3',
+        'on-success-container': '#15803D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '4px',
+        'xl': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-xl': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'mono-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (min-width: 1024px) {
+      .sidebar-rail {
+        width: 230px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent/20 selection:text-on-surface">
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar-rail hidden lg:flex lg:flex-col lg:shrink-0 bg-surface-container border-r border-border-hairline min-h-[1024px] justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-14 px-4 border-b border-border-hairline flex items-center gap-2.5">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 19L10.5 4H14.5L12 19H5Z" fill="#111315"></path>
+            <path d="M14.5 14L19 19H14.5V14Z" fill="#E84C22"></path>
+          </svg>
+          <span data-design-text-token="title-sm" class="font-headline text-title-sm tracking-widest uppercase text-on-surface">AERONAUTICA</span>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="py-4 flex flex-col gap-5">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="px-4 mb-1.5 text-label-sm font-semibold uppercase tracking-widest text-muted">MARKETPLACE</span>
+            <a href="#overview" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">dashboard</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Overview</span>
+            </a>
+            <a href="#explore-liveries" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">explore</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Explore Liveries</span>
+            </a>
+            <a href="#my-liveries" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">flight_takeoff</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">My Liveries</span>
+            </a>
+            <a href="#aircraft-catalog" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">airlines</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Aircraft Catalog</span>
+            </a>
+            <a href="#artists" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">palette</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Artists</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="px-4 mb-1.5 text-label-sm font-semibold uppercase tracking-widest text-muted">TRADING</span>
+            <a href="#custom-commissions" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">design_services</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Custom Commissions</span>
+            </a>
+            <a href="#my-orders" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">receipt_long</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">My Orders</span>
+            </a>
+            <a href="#offers-negotiations" aria-current="page" class="h-9 px-4 flex items-center justify-between bg-nav-active border-l-2 border-accent text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[17px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;">handshake</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Offers &amp; Negotiations</span>
+              </span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-4 h-4 px-1.5 rounded bg-primary text-on-primary font-mono text-mono-sm tabular-nums">4</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="px-4 mb-1.5 text-label-sm font-semibold uppercase tracking-widest text-muted">ACCOUNT</span>
+            <a href="#wallet" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">account_balance_wallet</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Wallet</span>
+            </a>
+            <a href="#transaction-history" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">history</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Transaction History</span>
+            </a>
+            <a href="#profile" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">person</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Profile</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="px-4 py-3 border-t border-border-hairline flex items-center justify-between gap-2">
+        <a href="#profile" class="flex items-center gap-2.5 min-w-0 hover:text-accent transition-colors">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrARX2LNHuEOm07ovA0v8nfWiTp8uFi37yZR0XwO1RqN2qyy6olyMj5eGqn_ykCUppXb6GTwSbHc5uwvEu1Zw0h8w4fwjIFJJEcaBELMwD8r7TSKnfX1-i9PLLImNjzklBL8WGPkCio6-4A_iY7mgukx2InxgakH75qCy5nmXDt3_cn3rLcm5oG_zm4Fg9g88dzM38HIabULoqLIMNWD1ID0Ku36kz2vYhtUmhKwH2FW2pd9aIM4s2Ou" alt="SkylinePilot avatar" class="w-6 h-6 rounded-full object-cover border border-border-hairline shrink-0">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface truncate">@SkylinePilot</span>
+        </a>
+        <span class="material-symbols-outlined text-[15px] text-accent shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" title="Verified Artist" aria-label="Verified Artist">verified</span>
+      </div>
+    </aside>
+
+    <!-- Main Right Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Utility Bar -->
+      <header class="sticky top-0 z-30 h-14 bg-surface-container border-b border-border-hairline px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 max-w-md">
+          <button type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded bg-surface border border-border-hairline text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]">menu</span>
+          </button>
+
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full">
+            <span class="material-symbols-outlined text-[16px] text-muted absolute left-3 pointer-events-none">search</span>
+            <input id="global-search" type="search" aria-label="Search liveries, aircraft models, or artists" placeholder="Search liveries, aircraft models, or artists..." class="w-full h-8 pl-9 pr-11 rounded bg-surface border border-border-hairline text-body-md text-on-surface placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+            <kbd class="absolute right-2 px-1.5 py-0.5 rounded-sm bg-surface-container text-muted font-mono text-mono-sm border border-border-hairline">⌘K</kbd>
+          </form>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="hidden sm:flex items-center h-8 rounded bg-surface border border-border-hairline divide-x divide-border-hairline font-mono text-mono-md tabular-nums" aria-label="Multi-currency wallet balances">
+            <span class="px-3 text-on-surface font-medium">R$ 24,850</span>
+            <span class="px-3 text-on-surface font-medium">4,820 WP</span>
+            <span class="px-3 text-success font-medium">$342.50</span>
+          </div>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded bg-surface border border-border-hairline text-on-surface-variant hover:text-on-surface hover:border-primary/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]">notifications</span>
+            <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-accent"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content: Offers & Negotiations Master-Detail -->
+      <main class="flex-1 p-6 flex flex-col gap-5 max-w-[1440px] w-full mx-auto">
+
+        <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Offers &amp; Negotiations</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-muted">Review incoming bargain proposals, track counteroffer chains, and settle multi-currency terms.</p>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted uppercase">TABLE: livery_offers</span>
+        </section>
+
+        <!-- Master-Detail Split (45% / 55%) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+          <!-- Left Panel (5/12 ≈ 42-45%): Offers List -->
+          <section class="lg:col-span-5 bg-surface-container border border-border-hairline rounded flex flex-col">
+            <div class="px-4 pt-3 border-b border-border-hairline flex flex-col gap-3">
+              <!-- Direction Tabs -->
+              <div role="tablist" aria-label="Offer direction" class="flex items-center gap-6">
+                <button type="button" role="tab" aria-selected="true" data-dir="incoming" class="dir-tab pb-2.5 border-b-2 border-accent text-on-surface text-label-lg">Incoming Offers (3)</button>
+                <button type="button" role="tab" aria-selected="false" data-dir="outgoing" class="dir-tab pb-2.5 border-b-2 border-transparent text-muted hover:text-on-surface text-label-lg">Outgoing Offers (2)</button>
+              </div>
+
+              <!-- Status Filter Pills -->
+              <div class="pb-3 flex items-center gap-1.5 flex-wrap">
+                <button type="button" data-offer-status="all" class="offer-filter-btn h-6 px-2 rounded bg-primary text-on-primary font-mono text-mono-sm">All</button>
+                <button type="button" data-offer-status="pending" class="offer-filter-btn h-6 px-2 rounded bg-surface border border-border-hairline text-muted font-mono text-mono-sm">pending</button>
+                <button type="button" data-offer-status="countered" class="offer-filter-btn h-6 px-2 rounded bg-surface border border-border-hairline text-muted font-mono text-mono-sm">countered</button>
+                <button type="button" data-offer-status="accepted" class="offer-filter-btn h-6 px-2 rounded bg-surface border border-border-hairline text-muted font-mono text-mono-sm">accepted</button>
+                <button type="button" data-offer-status="rejected" class="offer-filter-btn h-6 px-2 rounded bg-surface border border-border-hairline text-muted font-mono text-mono-sm">rejected</button>
+                <button type="button" data-offer-status="expired" class="offer-filter-btn h-6 px-2 rounded bg-surface border border-border-hairline text-muted font-mono text-mono-sm">expired</button>
+                <button type="button" data-offer-status="completed" class="offer-filter-btn h-6 px-2 rounded bg-surface border border-border-hairline text-muted font-mono text-mono-sm">completed</button>
+              </div>
+            </div>
+
+            <!-- Offer Rows -->
+            <div class="divide-y divide-border-hairline">
+              <!-- Offer 1 (Active) -->
+              <button type="button" class="offer-row w-full text-left p-3.5 bg-surface-container-low border-l-2 border-accent flex items-start gap-3 transition-colors" data-dir="incoming" data-status="pending">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCN50hk-x2iRFjMgEvL1KdzRtMqqH6xnaaWhp6kJViqhw6gt2jT9N9sFsmu0SiC_Vjf72p5Do5QK89h0vfyxJMf9wUulFtYgYpGQ4UqIefiHKGwdrHr8j_mq5RU7W0MbiIm5ARzFU9BfeOV1c0dvaK9zAay1ordczyK2mq7hdlQNg56sv_snWhTnamzbo4ztCDaDCd3x4z_lB_IANem8mr-tr9ANw7QMpsdhl5LgYe4LZ3ZbGE6vjHi" alt="Concorde BA Landor" class="w-16 h-10 rounded-sm object-cover border border-border-hairline shrink-0">
+                <div class="flex-1 min-w-0 flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface truncate">Concorde BA Landor</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-1.5 py-0.5 rounded bg-warning-container text-on-warning-container">pending</span>
+                  </div>
+                  <div class="flex items-center justify-between text-mono-sm font-mono text-muted">
+                    <span>@SupersonicAce · Qty 1</span>
+                    <span class="text-on-accent-container">14h 22m left</span>
+                  </div>
+                  <div data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">120 R$ + 450 WP</div>
+                </div>
+              </button>
+
+              <!-- Offer 2 -->
+              <button type="button" class="offer-row w-full text-left p-3.5 hover:bg-surface-container-low flex items-start gap-3 transition-colors" data-dir="incoming" data-status="countered">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB58rj2-JmtldPcEjeKh7bA_aaCYLp85grYFuvFMMxT0FdgKWDXzez3Pw0urwPFb_h97uf6lA1vtcUPYpkb2nf7fB5VFUFZ6m9bu-d2PvIXCy2FabO08n_r2lUb_xC074k_MPQmPfHnshkp5lWjf0gw4njr3u2vKYcuu8IClOw6IfMhS0DTEobmOm6v1_JXoLZHvBQ_xduq-uiU5logIK-rmJQUKFpJ8lft1tEDGOwiFKT0Yqaso7LyBIRkHp0" alt="Desert Pixel Squadron" class="w-16 h-10 rounded-sm object-cover border border-border-hairline shrink-0">
+                <div class="flex-1 min-w-0 flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface truncate">Desert Pixel Squadron</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-1.5 py-0.5 rounded bg-accent-container text-on-accent-container">countered</span>
+                  </div>
+                  <div class="flex items-center justify-between text-mono-sm font-mono text-muted">
+                    <span>@ViperFlight · Qty 1</span>
+                    <span>22h 05m left</span>
+                  </div>
+                  <div data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">1,500 R$ + 280 WP</div>
+                </div>
+              </button>
+
+              <!-- Offer 3 -->
+              <button type="button" class="offer-row w-full text-left p-3.5 hover:bg-surface-container-low flex items-start gap-3 transition-colors" data-dir="incoming" data-status="completed">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD3pjQlMlcmj1fnCv2R6t8wUZgHTIMBYqxLQOCPGWA-FnCKwAFWWhSIw-lk8GvnmQbNeJa2n91eyuKDbsMmqPqjnM8Gi0yQlYt1DIJsIX2h7Qfyj_HsHS9s7ijqRcIendYbR6Xl-kSMbfDCNSErQNz_kq2GgQjcvpESG80m7bXOmdUwDiUawT-vcKf5OFrt6ut2I8ingQnCWvNZ1RSt2JJH0hbNFMGYbUx7um11yWEZwZA0" alt="Cargolux Retro 1995" class="w-16 h-10 rounded-sm object-cover border border-border-hairline shrink-0">
+                <div class="flex-1 min-w-0 flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface truncate">Cargolux Retro 1995</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-1.5 py-0.5 rounded bg-success-container text-on-success-container">completed</span>
+                  </div>
+                  <div class="flex items-center justify-between text-mono-sm font-mono text-muted">
+                    <span>@CargoWing99 · Qty 2</span>
+                    <span>Settled</span>
+                  </div>
+                  <div data-design-text-token="mono-md" class="font-mono text-mono-md text-success tabular-nums">Rp 120.000,00 IDR</div>
+                </div>
+              </button>
+            </div>
+          </section>
+
+          <!-- Right Panel (7/12 ≈ 55%): Offer Details & Counteroffer -->
+          <section class="lg:col-span-7 bg-surface-container border border-border-hairline rounded p-5 flex flex-col gap-5">
+            <!-- Header -->
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-border-hairline pb-4">
+              <div class="flex items-start gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCN50hk-x2iRFjMgEvL1KdzRtMqqH6xnaaWhp6kJViqhw6gt2jT9N9sFsmu0SiC_Vjf72p5Do5QK89h0vfyxJMf9wUulFtYgYpGQ4UqIefiHKGwdrHr8j_mq5RU7W0MbiIm5ARzFU9BfeOV1c0dvaK9zAay1ordczyK2mq7hdlQNg56sv_snWhTnamzbo4ztCDaDCd3x4z_lB_IANem8mr-tr9ANw7QMpsdhl5LgYe4LZ3ZbGE6vjHi" alt="Concorde British Airways Landor" class="w-20 h-12 rounded-sm object-cover border border-border-hairline shrink-0">
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Concorde British Airways Landor</h2>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-1.5 py-0.5 rounded bg-warning-container text-on-warning-container">pending</span>
+                  </div>
+                  <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">Buyer: @SupersonicAce · Seller: @SkylinePilot · Qty: 1</div>
+                </div>
+              </div>
+              <div class="px-2.5 py-1.5 rounded bg-accent-container border border-accent/20 text-right shrink-0">
+                <span data-design-text-token="label-sm" class="text-label-sm uppercase text-on-accent-container block">expires_at</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-accent-container font-medium tabular-nums">14h 22m 18s</span>
+              </div>
+            </div>
+
+            <!-- Vertical Negotiation Timeline (parent_offer_id chain) -->
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="text-label-sm uppercase tracking-widest text-muted">NEGOTIATION TIMELINE (parent_offer_id CHAIN)</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">Offer #OF-412</span>
+              </div>
+
+              <div class="flex flex-col gap-3 border-l-2 border-border-hairline pl-4 ml-1.5">
+                <!-- Step 1: Initial Buyer Offer -->
+                <div class="rounded border border-border-hairline bg-surface-container-low p-3 flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-1.5 py-0.5 rounded bg-surface border border-border-hairline text-on-surface">Buyer</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">@SupersonicAce · Initial Offer (#OF-409)</span>
+                    </div>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">18h ago</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 font-mono text-mono-md tabular-nums">
+                    <div><span class="text-muted text-mono-sm block">robux_amount</span>100 R$</div>
+                    <div><span class="text-muted text-mono-sm block">wingz_point_amount</span>350.00 WP</div>
+                    <div><span class="text-muted text-mono-sm block">cash_amount</span>Rp 0,00</div>
+                  </div>
+                </div>
+
+                <!-- Step 2: Merchant Counter -->
+                <div class="rounded border border-border-hairline bg-surface-container-low p-3 flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-1.5 py-0.5 rounded bg-accent-container text-on-accent-container">Merchant</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">@SkylinePilot · Counteroffer (#OF-411)</span>
+                    </div>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">6h ago</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 font-mono text-mono-md tabular-nums">
+                    <div><span class="text-muted text-mono-sm block">robux_amount</span>150 R$</div>
+                    <div><span class="text-muted text-mono-sm block">wingz_point_amount</span>500.00 WP</div>
+                    <div><span class="text-muted text-mono-sm block">cash_amount</span>Rp 0,00</div>
+                  </div>
+                </div>
+
+                <!-- Step 3: Latest Buyer Counter (Active Pending) -->
+                <div class="rounded border border-primary bg-surface-container p-3 flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-1.5 py-0.5 rounded bg-surface border border-border-hairline text-on-surface">Buyer</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface font-medium">@SupersonicAce · Latest Proposal (#OF-412)</span>
+                    </div>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">42m ago</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 font-mono text-mono-md tabular-nums">
+                    <div><span class="text-muted text-mono-sm block">robux_amount</span>120 R$</div>
+                    <div><span class="text-muted text-mono-sm block">wingz_point_amount</span>450.00 WP</div>
+                    <div><span class="text-muted text-mono-sm block">cash_amount</span>Rp 0,00</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Expandable Send Counteroffer Form -->
+            <div id="counteroffer-form" hidden class="rounded border border-border-hairline bg-surface-container-low p-4 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface">Propose Counteroffer</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">proposed_by = Merchant</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div class="flex flex-col gap-1">
+                  <label for="co-robux" data-design-text-token="label-sm" class="text-label-sm uppercase text-muted">Robux (R$)</label>
+                  <input id="co-robux" type="number" value="140" class="h-8 px-2.5 rounded bg-surface-container border border-border-hairline font-mono text-mono-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="co-wp" data-design-text-token="label-sm" class="text-label-sm uppercase text-muted">Wingz Point</label>
+                  <input id="co-wp" type="number" value="475" class="h-8 px-2.5 rounded bg-surface-container border border-border-hairline font-mono text-mono-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="co-cash" data-design-text-token="label-sm" class="text-label-sm uppercase text-muted">Cash (IDR)</label>
+                  <input id="co-cash" type="number" value="0" class="h-8 px-2.5 rounded bg-surface-container border border-border-hairline font-mono text-mono-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="co-qty" data-design-text-token="label-sm" class="text-label-sm uppercase text-muted">Quantity</label>
+                  <input id="co-qty" type="number" min="1" value="1" class="h-8 px-2.5 rounded bg-surface-container border border-border-hairline font-mono text-mono-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+              </div>
+              <div class="flex justify-end gap-2">
+                <button id="cancel-counter-btn" type="button" class="h-8 px-3 rounded bg-surface-container border border-border-hairline text-label-md text-muted hover:text-on-surface">Cancel</button>
+                <button type="button" class="h-8 px-3.5 rounded bg-primary text-on-primary text-label-md hover:bg-on-surface-variant">Submit Counteroffer</button>
+              </div>
+            </div>
+
+            <!-- Action Footer -->
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-border-hairline pt-4">
+              <button id="toggle-counter-btn" type="button" class="h-9 px-3.5 rounded bg-surface border border-border-hairline hover:border-primary text-label-lg text-on-surface transition-colors">Send Counteroffer</button>
+              <div class="flex items-center gap-2">
+                <button type="button" class="h-9 px-3.5 rounded bg-surface-container border border-border-hairline hover:border-error text-label-lg text-on-error-container transition-colors">Reject</button>
+                <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="h-9 px-4 rounded bg-primary text-on-primary hover:bg-on-surface-variant text-label-lg transition-colors">Accept Offer</button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('toggle-counter-btn');
+      const cancelBtn = document.getElementById('cancel-counter-btn');
+      const form = document.getElementById('counteroffer-form');
+      toggleBtn.addEventListener('click', () => {
+        form.hidden = !form.hidden;
+      });
+      cancelBtn.addEventListener('click', () => {
+        form.hidden = true;
+      });
+
+      const filterBtns = document.querySelectorAll('.offer-filter-btn');
+      const rows = document.querySelectorAll('.offer-row');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const st = btn.dataset.offerStatus;
+          filterBtns.forEach((b) => {
+            const on = b === btn;
+            b.className = on
+              ? 'offer-filter-btn h-6 px-2 rounded bg-primary text-on-primary font-mono text-mono-sm'
+              : 'offer-filter-btn h-6 px-2 rounded bg-surface border border-border-hairline text-muted font-mono text-mono-sm';
+          });
+          rows.forEach((r) => {
+            r.hidden = !(st === 'all' || r.dataset.status === st);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

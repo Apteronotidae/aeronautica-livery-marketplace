@@ -1,0 +1,403 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AERONAUTICA — Wallet Overview</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#111315',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F7F6F2',
+        'on-primary-container': '#111315',
+        'accent': '#E84C22',
+        'on-accent': '#111315',
+        'accent-container': '#FFF1EC',
+        'on-accent-container': '#9A2B0C',
+        'secondary': '#15803D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#ECFDF3',
+        'on-secondary-container': '#15803D',
+        'surface': '#F7F6F2',
+        'on-surface': '#111315',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FAF9F6',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F0EFE9',
+        'surface-container-highest': '#E8E6DF',
+        'nav-active': '#F7F6F2',
+        'border-hairline': '#E2E0D8',
+        'chart-grid': '#ECEAE4',
+        'on-surface-variant': '#373B42',
+        'muted': '#5C626B',
+        'outline': '#C9C6BC',
+        'outline-variant': '#E2E0D8',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF3',
+        'on-success-container': '#15803D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '4px',
+        'xl': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-xl': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'mono-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (min-width: 1024px) {
+      .sidebar-rail {
+        width: 230px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent/20 selection:text-on-surface">
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar-rail hidden lg:flex lg:flex-col lg:shrink-0 bg-surface-container border-r border-border-hairline min-h-[1024px] justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-14 px-4 border-b border-border-hairline flex items-center gap-2.5">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 19L10.5 4H14.5L12 19H5Z" fill="#111315"></path>
+            <path d="M14.5 14L19 19H14.5V14Z" fill="#E84C22"></path>
+          </svg>
+          <span data-design-text-token="title-sm" class="font-headline text-title-sm tracking-widest uppercase text-on-surface">AERONAUTICA</span>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="py-4 flex flex-col gap-5">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="px-4 mb-1.5 text-label-sm font-semibold uppercase tracking-widest text-muted">MARKETPLACE</span>
+            <a href="#overview" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">dashboard</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Overview</span>
+            </a>
+            <a href="#explore-liveries" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">explore</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Explore Liveries</span>
+            </a>
+            <a href="#my-liveries" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">flight_takeoff</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">My Liveries</span>
+            </a>
+            <a href="#aircraft-catalog" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">airlines</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Aircraft Catalog</span>
+            </a>
+            <a href="#artists" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">palette</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Artists</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="px-4 mb-1.5 text-label-sm font-semibold uppercase tracking-widest text-muted">TRADING</span>
+            <a href="#custom-commissions" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">design_services</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Custom Commissions</span>
+            </a>
+            <a href="#my-orders" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">receipt_long</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">My Orders</span>
+            </a>
+            <a href="#offers-negotiations" class="h-9 px-4 flex items-center justify-between border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[17px] text-muted">handshake</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Offers &amp; Negotiations</span>
+              </span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-4 h-4 px-1.5 rounded bg-primary text-on-primary font-mono text-mono-sm tabular-nums">4</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="px-4 mb-1.5 text-label-sm font-semibold uppercase tracking-widest text-muted">ACCOUNT</span>
+            <a href="#wallet" aria-current="page" class="h-9 px-4 flex items-center gap-2.5 bg-nav-active border-l-2 border-accent text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;">account_balance_wallet</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Wallet</span>
+            </a>
+            <a href="#transaction-history" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">history</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Transaction History</span>
+            </a>
+            <a href="#profile" class="h-9 px-4 flex items-center gap-2.5 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[17px] text-muted">person</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Profile</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="px-4 py-3 border-t border-border-hairline flex items-center justify-between gap-2">
+        <a href="#profile" class="flex items-center gap-2.5 min-w-0 hover:text-accent transition-colors">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrARX2LNHuEOm07ovA0v8nfWiTp8uFi37yZR0XwO1RqN2qyy6olyMj5eGqn_ykCUppXb6GTwSbHc5uwvEu1Zw0h8w4fwjIFJJEcaBELMwD8r7TSKnfX1-i9PLLImNjzklBL8WGPkCio6-4A_iY7mgukx2InxgakH75qCy5nmXDt3_cn3rLcm5oG_zm4Fg9g88dzM38HIabULoqLIMNWD1ID0Ku36kz2vYhtUmhKwH2FW2pd9aIM4s2Ou" alt="SkylinePilot avatar" class="w-6 h-6 rounded-full object-cover border border-border-hairline shrink-0">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface truncate">@SkylinePilot</span>
+        </a>
+        <span class="material-symbols-outlined text-[15px] text-accent shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" title="Verified Artist" aria-label="Verified Artist">verified</span>
+      </div>
+    </aside>
+
+    <!-- Main Right Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Utility Bar -->
+      <header class="sticky top-0 z-30 h-14 bg-surface-container border-b border-border-hairline px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 max-w-md">
+          <button type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded bg-surface border border-border-hairline text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]">menu</span>
+          </button>
+
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full">
+            <span class="material-symbols-outlined text-[16px] text-muted absolute left-3 pointer-events-none">search</span>
+            <input id="global-search" type="search" aria-label="Search liveries, aircraft models, or artists" placeholder="Search liveries, aircraft models, or artists..." class="w-full h-8 pl-9 pr-11 rounded bg-surface border border-border-hairline text-body-md text-on-surface placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+            <kbd class="absolute right-2 px-1.5 py-0.5 rounded-sm bg-surface-container text-muted font-mono text-mono-sm border border-border-hairline">⌘K</kbd>
+          </form>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="hidden sm:flex items-center h-8 rounded bg-surface border border-border-hairline divide-x divide-border-hairline font-mono text-mono-md tabular-nums" aria-label="Multi-currency wallet balances">
+            <span class="px-3 text-on-surface font-medium">R$ 24,850</span>
+            <span class="px-3 text-on-surface font-medium">4,820 WP</span>
+            <span class="px-3 text-success font-medium">$342.50</span>
+          </div>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded bg-surface border border-border-hairline text-on-surface-variant hover:text-on-surface hover:border-primary/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]">notifications</span>
+            <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-accent"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content: Wallet Overview -->
+      <main class="flex-1 p-6 flex flex-col gap-5 max-w-[1440px] w-full mx-auto">
+
+        <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Wallet Overview</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-muted">On-platform balances for Wingz Point and Cash (IDR), plus off-platform Roblox settlement summary.</p>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted uppercase">TABLE: user_wallets</span>
+        </section>
+
+        <!-- Top Balance Grid (3 Cards) -->
+        <section aria-label="Currency balances" class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+          <!-- Primary Card 1: Wingz Point -->
+          <div class="bg-surface-container border border-border-hairline rounded p-5 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="text-label-sm uppercase tracking-widest text-muted">WINGZ POINT (ON-PLATFORM)</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded bg-surface-container-low border border-border-hairline text-on-surface">user_wallets.wingz_point</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="mono-xl" class="font-mono text-mono-xl text-on-surface tabular-nums">4,820.00 WP</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-muted">Available for instant livery &amp; commission checkout</span>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-border-hairline">
+              <button type="button" class="h-8 px-3 rounded bg-primary text-on-primary text-label-md hover:bg-on-surface-variant transition-colors">Top Up WP</button>
+              <button type="button" class="h-8 px-3 rounded bg-surface border border-border-hairline hover:border-primary text-label-md text-on-surface transition-colors">Transfer</button>
+            </div>
+          </div>
+
+          <!-- Primary Card 2: Cash IDR -->
+          <div class="bg-surface-container border border-border-hairline rounded p-5 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="text-label-sm uppercase tracking-widest text-muted">CASH IDR (ON-PLATFORM)</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded bg-surface-container-low border border-border-hairline text-success">user_wallets.cash</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="mono-xl" class="font-mono text-mono-xl text-success tabular-nums">Rp 125.000,00</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-muted">Indonesian Rupiah on-platform balance</span>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-border-hairline">
+              <button type="button" class="h-8 px-3 rounded bg-primary text-on-primary text-label-md hover:bg-on-surface-variant transition-colors">Deposit IDR</button>
+              <button type="button" class="h-8 px-3 rounded bg-surface border border-border-hairline hover:border-primary text-label-md text-on-surface transition-colors">Withdraw</button>
+            </div>
+          </div>
+
+          <!-- Secondary Card 3: Off-Platform Robux Summary -->
+          <div class="bg-surface-container-low border border-border-hairline rounded p-5 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="text-label-sm uppercase tracking-widest text-muted">OFF-PLATFORM ROBUX (R$)</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded bg-accent-container text-on-accent-container">ROBLOX SETTLED</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="mono-xl" class="font-mono text-mono-xl text-on-surface tabular-nums">R$ 48,250</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-muted">Settled directly via Roblox — not stored on-platform</span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-border-hairline font-mono text-mono-sm">
+              <span class="text-muted">Linked Account: <span class="text-on-surface">@SkylinePilot</span></span>
+              <span class="text-success">Verified</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Middle Section: Currency-Isolated Inflow vs Outflow Breakdown -->
+        <section aria-label="Inflow and outflow breakdown" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Wingz Point Flow -->
+          <div class="bg-surface-container border border-border-hairline rounded p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between border-b border-border-hairline pb-2.5">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Wingz Point (WP) Flow — 30 Days</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">ISOLATED</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="p-3 rounded bg-surface-container-low border border-border-hairline">
+                <span data-design-text-token="label-sm" class="text-label-sm uppercase text-muted block">Total Earned (Inflow)</span>
+                <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-success tabular-nums">+6,400.00 WP</span>
+              </div>
+              <div class="p-3 rounded bg-surface-container-low border border-border-hairline">
+                <span data-design-text-token="label-sm" class="text-label-sm uppercase text-muted block">Total Spent (Outflow)</span>
+                <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">-1,580.00 WP</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cash IDR Flow -->
+          <div class="bg-surface-container border border-border-hairline rounded p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between border-b border-border-hairline pb-2.5">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Cash (IDR) Flow — 30 Days</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted">ISOLATED</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="p-3 rounded bg-surface-container-low border border-border-hairline">
+                <span data-design-text-token="label-sm" class="text-label-sm uppercase text-muted block">Total Earned (Inflow)</span>
+                <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-success tabular-nums">+Rp 375.000,00</span>
+              </div>
+              <div class="p-3 rounded bg-surface-container-low border border-border-hairline">
+                <span data-design-text-token="label-sm" class="text-label-sm uppercase text-muted block">Total Spent (Outflow)</span>
+                <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">-Rp 250.000,00</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Section: Recent Wallet Activity -->
+        <section class="bg-surface-container border border-border-hairline rounded flex flex-col">
+          <div class="px-4 py-3 border-b border-border-hairline flex items-center justify-between">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Recent Wallet Activity</h2>
+            <a href="#transaction-history" data-design-text-token="label-md" class="text-label-md text-on-accent-container hover:underline">View Full Ledger →</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border-hairline bg-surface-container-low">
+                  <th scope="col" class="py-2 px-4 text-label-sm uppercase tracking-widest text-muted font-semibold">tx_id</th>
+                  <th scope="col" class="py-2 px-4 text-label-sm uppercase tracking-widest text-muted font-semibold">Type</th>
+                  <th scope="col" class="py-2 px-4 text-label-sm uppercase tracking-widest text-muted font-semibold">Reference</th>
+                  <th scope="col" class="py-2 px-4 text-label-sm uppercase tracking-widest text-muted font-semibold">Currency</th>
+                  <th scope="col" class="py-2 px-4 text-label-sm uppercase tracking-widest text-muted font-semibold text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-hairline font-mono text-mono-md tabular-nums">
+                <tr class="hover:bg-surface-container-low transition-colors">
+                  <td class="py-2.5 px-4 text-on-surface">TX-90412</td>
+                  <td class="py-2.5 px-4"><span class="font-mono text-mono-sm px-2 py-0.5 rounded bg-success-container text-on-success-container">order_sale</span></td>
+                  <td class="py-2.5 px-4 text-muted">Order #1005</td>
+                  <td class="py-2.5 px-4 text-on-surface">Cash IDR</td>
+                  <td class="py-2.5 px-4 text-right text-success">+Rp 250.000,00</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low transition-colors">
+                  <td class="py-2.5 px-4 text-on-surface">TX-90409</td>
+                  <td class="py-2.5 px-4"><span class="font-mono text-mono-sm px-2 py-0.5 rounded bg-surface border border-border-hairline text-on-surface">order_purchase</span></td>
+                  <td class="py-2.5 px-4 text-muted">Order #1001</td>
+                  <td class="py-2.5 px-4 text-on-surface">Wingz Point</td>
+                  <td class="py-2.5 px-4 text-right text-muted">-450.00 WP</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low transition-colors">
+                  <td class="py-2.5 px-4 text-on-surface">TX-90398</td>
+                  <td class="py-2.5 px-4"><span class="font-mono text-mono-sm px-2 py-0.5 rounded bg-success-container text-on-success-container">commission_payment</span></td>
+                  <td class="py-2.5 px-4 text-muted">Commission #2041</td>
+                  <td class="py-2.5 px-4 text-on-surface">Wingz Point</td>
+                  <td class="py-2.5 px-4 text-right text-success">+1,200.00 WP</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
