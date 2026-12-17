@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { UserProvider } from "./context/UserContext";
 import Layout from "./components/Layout";
+import GlobalLoadingOverlay from "./components/GlobalLoadingOverlay";
 import OverviewPage from "./pages/OverviewPage";
 import ExploreLiveriesPage from "./pages/ExploreLiveriesPage";
 import MyLiveriesPage from "./pages/MyLiveriesPage";
@@ -25,6 +26,7 @@ import WalletPage from "./pages/WalletPage";
 export default function App() {
   return (
     <UserProvider>
+      <GlobalLoadingOverlay />
       <BrowserRouter>
         <Routes>
           <Route element={<Layout />}>
