@@ -1,0 +1,30 @@
+import { Router } from "express";
+import { pool } from "../db";
+const router = Router();
+router.get("/", async (req, res) => {
+  const { trader_id } = req.query;
+  const { rows } = await pool.query(`SELECT c.*, a.model_name AS aircraft_name, cl.username AS client_username, ar.username AS artist_username FROM commissions c JOIN aircrafts a ON a.aircraft_id = c.aircraft_id JOIN traders cl ON cl.trader_id = c.client_id JOIN traders ar ON ar.trader_id = c.artist_id ${trader_id ? "WHERE c.client_id = $1 OR c.artist_id = $1" : ""} ORDER BY c.created_at DESC, c.commission_id DESC`, trader_id ? [trader_id] : []);
+  res.json(rows);
+});
+router.get("/:id", async (req, res) => {
+  const c = await pool.query("SELECT c.*, a.model_name AS aircraft_name, cl.username AS client_username, ar.username AS artist_username FROM commissions c JOIN aircrafts a ON a.aircraft_id = c.aircraft_id JOIN traders cl ON cl.trader_id = c.client_id JOIN traders ar ON ar.trader_id = c.artist_id WHERE c.commission_id = $1", [req.params.id]);
+  if (!c.rows.length) return res.status(404).json({ error: "Not found" });
+  const d = await pool.query("SELECT cd.* FROM commission_deliveries cd JOIN commission_has_deliveries chd ON chd.delivery_id = cd.delivery_id WHERE chd.commission_id = $1 ORDER BY cd.delivered_at DESC", [req.params.id]);
+  res.json({ ...c.rows[0], deliveries: d.rows });
+});
+router.post("/", async (req, res) => {
+  const { client_id, artist_id, aircraft_id, description, offered_price_robux } = req.body;
+  const { rows } = await pool.query("INSERT INTO commissions (client_id, artist_id, aircraft_id, description, offered_price_robux, status) VALUES ($1,$2,$3,$4,$5,'pending') RETURNING *", [client_id, artist_id, aircraft_id, description, offered_price_robux]);
+  res.json(rows[0]);
+});
+router.post("/:id/deliveries", async (req, res) => {
+  const { preview_image_url, version_label } = req.body;
+  const del = (await pool.query("INSERT INTO commission_deliveries (preview_image_url, approval_status, version_label) VALUES ($1,'pending_review',$2) RETURNING *", [preview_image_url, version_label || "v1.0"])).rows[0];
+  await pool.query("INSERT INTO commission_has_deliveries (commission_id, delivery_id) VALUES ($1,$2)", [req.params.id, del.delivery_id]);
+  res.json(del);
+});
+router.patch("/:id", async (req, res) => {
+  const { rows } = await pool.query("UPDATE commissions SET status = $1, updated_at = NOW() WHERE commission_id = $2 RETURNING *", [req.body.status, req.params.id]);
+  res.json(rows[0]);
+});
+export default router;

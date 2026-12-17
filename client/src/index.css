@@ -1,0 +1,49 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base { [hidden] { display: none !important; } }
+@media (min-width: 1024px) { .sidebar-rail { width: 230px; } }
+.material-symbols-outlined,.material-symbols-rounded,.material-symbols-sharp,.material-icons{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;}
+
+.font-mono {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Thick Bar Slide (highlighter hover effect) */
+.thick-bar-slide {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  padding: 0 2px;
+  transition: color 0.3s ease;
+}
+
+.thick-bar-slide::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  bottom: 0;
+  width: calc(100% + 8px);
+  height: 100%;
+  background: #E84C22;
+  border-radius: 3px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+  opacity: 0.9;
+}
+
+/* Works when hovering the text itself OR its parent card (group) */
+.thick-bar-slide:hover::after,
+.group:hover .thick-bar-slide::after {
+  transform: scaleX(1);
+}
+
+.thick-bar-slide:hover,
+.group:hover .thick-bar-slide {
+  color: #ffffff;
+}
