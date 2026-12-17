@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiGet } from "../lib/api";
 import { useUser } from "../context/UserContext";
+import LoadingScreen from "../components/LoadingScreen";
 
 export default function OverviewPage() {
   const { currentUser } = useUser();
@@ -12,6 +13,7 @@ export default function OverviewPage() {
   const [orders, setOrders] = useState<any[]>([]);
   const [commissions, setCommissions] = useState<any[]>([]);
   const [volume, setVolume] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     Promise.all([
@@ -21,7 +23,7 @@ export default function OverviewPage() {
       apiGet<any[]>("/orders").catch(() => []),
       apiGet<any[]>("/commissions").catch(() => []),
       apiGet<any[]>("/orders/volume").catch(() => []),
-    ]).then(([l, a, t, o, c, v]) => { setLiveries(l); setAircraft(a); setTraders(t); setOrders(o); setCommissions(c); setVolume(v); });
+    ]).then(([l, a, t, o, c, v]) => { setLiveries(l); setAircraft(a); setTraders(t); setOrders(o); setCommissions(c); setVolume(v); }).finally(() => setLoading(false));
   }, []);
   const myPurchases = orders.filter(o => o.buyer_id === currentUser?.trader_id);
   const mySales = orders.filter(o => o.creator_id === currentUser?.trader_id);
@@ -39,6 +41,9 @@ export default function OverviewPage() {
   const lineD = c.pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p[0]} ${p[1]}`).join(" ");
   const areaD = `${lineD} L 696 180 L 60 180 Z`;
   const artists = traders.filter(t => t.is_artist).slice(0, 4);
+  if (loading) {
+    return <LoadingScreen message="Loading marketplace overview..." />;
+  }
   return (
     <div className="flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
       <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
