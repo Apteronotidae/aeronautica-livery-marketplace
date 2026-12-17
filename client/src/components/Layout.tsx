@@ -65,7 +65,7 @@ export default function Layout() {
         </div>
         <div className="p-3 border-t border-border-hairline flex flex-col gap-2">
           <select value={currentUser?.trader_id || ""} onChange={e => setCurrentUserId(Number(e.target.value))} className="w-full h-8 px-2 rounded bg-surface border border-border-hairline font-mono text-mono-md">
-            {traders.map(t => <option key={t.trader_id} value={t.trader_id}>@{t.username}</option>)}
+            {traders.map((t: any) => <option key={t.trader_id} value={t.trader_id}>@{t.username}</option>)}
           </select>
           <button type="button" onClick={logout} className="w-full h-8 px-2 rounded border border-border-hairline bg-surface hover:border-accent hover:text-accent font-mono text-mono-sm text-muted flex items-center justify-center gap-1.5 transition-colors">
             <span className="material-symbols-outlined text-[15px]">logout</span>
