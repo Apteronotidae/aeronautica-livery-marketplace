@@ -68,7 +68,7 @@ export default function OverviewPage() {
           <Link to="/commissions" className="text-label-md hover:text-accent">Open queue →</Link>
         </div>
         <div className="p-4 flex flex-col justify-between gap-2">
-          <div className="flex items-center justify-between"><span className="text-label-sm uppercase tracking-wider text-muted">CATALOG LIVERIES</span><span className="px-1.5 py-0.5 rounded-sm bg-accent text-on-accent text-label-sm uppercase">LIVE DB</span></div>
+          <div className="flex items-center justify-between"><span className="text-label-sm uppercase tracking-wider text-muted">CATALOG LIVERIES</span></div>
           <p className="font-mono text-mono-xl tabular-nums">{String(liveries.length).padStart(2, "0")}</p>
           <Link to="/explore" className="text-label-md text-on-accent-container hover:underline">Browse catalog →</Link>
         </div>
