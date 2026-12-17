@@ -12,10 +12,12 @@ import adminRoutes from "./routes/admin";
 const app = express();
 app.use(cors());
 app.use(express.json());
+
 app.get("/api/health", async (_req, res) => {
   const r = await pool.query("SELECT NOW()");
   res.json({ ok: true, time: r.rows[0].now });
 });
+
 app.use("/api/aircraft", aircraftRoutes);
 app.use("/api/traders", traderRoutes);
 app.use("/api/liveries", liveryRoutes);
@@ -23,4 +25,11 @@ app.use("/api/orders", orderRoutes);
 app.use("/api/commissions", commissionRoutes);
 app.use("/api/offers", offerRoutes);
 app.use("/api/admin", adminRoutes);
-app.listen(process.env.PORT || 3001, () => console.log("API running on :3001"));
+
+if (!process.env.VERCEL) {
+  app.listen(process.env.PORT || 3001, () =>
+    console.log("API running on :3001")
+  );
+}
+
+export default app;
