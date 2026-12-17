@@ -2,7 +2,6 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { apiGet } from "../lib/api";
 import type { Trader } from "../types/db";
 import LoginPage from "../pages/LoginPage";
-import LoadingScreen from "../components/LoadingScreen";
 
 const STORAGE_KEY = "aeronautica_trader_id";
 const Ctx = createContext<any>({});
@@ -14,7 +13,6 @@ export function UserProvider({ children }: { children: ReactNode }) {
     return saved ? Number(saved) : null;
   });
   const [wallet, setWallet] = useState<any>(null);
-  const [bootLoading, setBootLoading] = useState(true);
 
   const refreshTraders = () =>
     apiGet<Trader[]>("/traders")
@@ -22,7 +20,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
         if (Array.isArray(l)) setTraders(l);
       })
       .catch(console.error)
-      .finally(() => setBootLoading(false));
+      ;
 
   const refreshWallet = () => {
     if (!id) {
@@ -67,13 +65,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
     <Ctx.Provider
       value={{ traders, currentUser, setCurrentUserId, wallet, refreshWallet, login, logout }}
     >
-      {bootLoading ? (
-        <LoadingScreen fullScreen message="Waking up database, please wait..." />
-      ) : currentUser ? (
-        children
-      ) : (
-        <LoginPage onSuccess={login} existingTraders={traders} />
-      )}
+      {currentUser ? children : <LoginPage onSuccess={login} existingTraders={traders} />}
     </Ctx.Provider>
   );
 }
