@@ -85,6 +85,10 @@ export default function AdminConsolePage() {
     );
   }
 
+  async function toggleVerify(id: number, is_verified: boolean) {
+    await fetch("/api/admin/traders/" + id, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ is_verified, admin_id: currentUser?.trader_id }) });
+    load();
+  }
   return (
     <div className="flex flex-col gap-5 max-w-[1440px] mx-auto">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -165,7 +169,7 @@ export default function AdminConsolePage() {
           </div>
           <div className="bg-surface-container border border-border-hairline rounded overflow-x-auto">
             <div className="p-3.5 border-b border-border-hairline font-headline text-title-sm font-bold">User Accounts</div>
-            <table className="w-full text-left font-mono text-mono-sm"><tbody className="divide-y divide-border-hairline">{data.traders.map((t: any) => (<tr key={t.trader_id}><td className="p-3">@{t.username}</td><td className="p-3 uppercase">{t.account_status}</td><td className="p-3 flex gap-2"><button onClick={() => modUser(t.trader_id, "active")} className="text-primary">ACTIVATE</button><button onClick={() => modUser(t.trader_id, "suspended")} className="text-accent">SUSPEND</button></td></tr>))}</tbody></table>
+            <table className="w-full text-left font-mono text-mono-sm"><tbody className="divide-y divide-border-hairline">{data.traders.map((t: any) => (<tr key={t.trader_id}><td className="p-3">@{t.username}</td><td className="p-3 uppercase">{t.account_status}</td><td className="p-3">{t.is_verified ? <span className="text-primary font-semibold">VERIFIED</span> : <span className="text-muted">UNVERIFIED</span>}</td><td className="p-3 flex gap-3"><button onClick={() => toggleVerify(t.trader_id, !t.is_verified)} className="text-primary font-semibold">{t.is_verified ? "UNVERIFY" : "VERIFY"}</button><button onClick={() => modUser(t.trader_id, "active")} className="text-primary">ACTIVATE</button><button onClick={() => modUser(t.trader_id, "suspended")} className="text-accent">SUSPEND</button></td></tr>))}</tbody></table>
           </div>
         </div>
       )}
