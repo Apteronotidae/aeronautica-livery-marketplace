@@ -33,7 +33,7 @@ export default function GlobalLoadingOverlay() {
         <div className="w-8 h-8 rounded-full border-2 border-border-hairline border-t-accent animate-spin" />
         <div className="flex flex-col items-center gap-1 text-center">
           <span className="font-mono text-mono-md tracking-wide uppercase">
-            Aeronautica Livery Market
+            Please wait
           </span>
           <span className="text-body-sm text-muted">
             Fetching database data...
