@@ -10,6 +10,7 @@ export default function CommissionDetailsPage() {
   const [forbidden, setForbidden] = useState(false);
   const [ver, setVer] = useState("v1.0-WIP");
   const [img, setImg] = useState("");
+  const [assetId, setAssetId] = useState("");
 
   const load = () => {
     if (!currentUser) return;
@@ -32,9 +33,11 @@ export default function CommissionDetailsPage() {
     await apiPost(`/commissions/${id}/deliveries`, {
       version_label: ver,
       preview_image_url: img,
+      roblox_asset_id: assetId.trim() || null,
       trader_id: currentUser.trader_id,
     });
     setImg("");
+    setAssetId("");
     load();
   }
 
@@ -90,7 +93,7 @@ export default function CommissionDetailsPage() {
         )}
       </div>
       {isArtist && (
-        <form onSubmit={addDelivery} className="bg-surface-container border border-border-hairline rounded p-4 grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+        <form onSubmit={addDelivery} className="bg-surface-container border border-border-hairline rounded p-4 grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
           <label className="flex flex-col gap-1">
             <span className="font-mono text-mono-sm text-muted uppercase">Version Label</span>
             <input value={ver} onChange={e => setVer(e.target.value)} className="h-9 px-3 rounded bg-surface border border-border-hairline font-mono text-mono-sm" />
@@ -98,6 +101,10 @@ export default function CommissionDetailsPage() {
           <label className="flex flex-col gap-1">
             <span className="font-mono text-mono-sm text-muted uppercase">Preview Image URL</span>
             <input value={img} onChange={e => setImg(e.target.value)} placeholder="WIP / Final render URL" className="h-9 px-3 rounded bg-surface border border-border-hairline font-mono text-mono-sm" required />
+          </label>
+          <label className="flex flex-col gap-1">
+            <span className="font-mono text-mono-sm text-muted uppercase">Roblox Asset ID</span>
+            <input value={assetId} onChange={e => setAssetId(e.target.value)} placeholder="e.g. 90876828" className="h-9 px-3 rounded bg-surface border border-border-hairline font-mono text-mono-sm" />
           </label>
           <button type="submit" className="h-9 px-3 rounded bg-primary text-on-primary text-label-lg font-semibold">Upload Delivery</button>
         </form>
@@ -107,7 +114,7 @@ export default function CommissionDetailsPage() {
           <div key={d.delivery_id} className="bg-surface-container border border-border-hairline rounded overflow-hidden">
             {d.preview_image_url && <img src={d.preview_image_url} alt={d.version_label} className="w-full aspect-video object-cover" />}
             <div className="p-3.5 flex items-center justify-between gap-2 font-mono text-mono-sm">
-              <span>{d.version_label}</span>
+              <div className="flex flex-col"><span>{d.version_label}</span>{d.roblox_asset_id && <span className="text-muted text-xs">Asset ID: {d.roblox_asset_id}</span>}</div>
               <div className="flex items-center gap-2">
                 {isClient && d.approval_status === "pending" && (
                   <>

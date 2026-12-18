@@ -9,6 +9,7 @@ export default function MyLiveriesPage() {
   const [name, setName] = useState("");
   const [acId, setAcId] = useState("");
   const [imgUrl, setImgUrl] = useState("");
+  const [assetId, setAssetId] = useState("");
   const [robux, setRobux] = useState("2800");
   const [wp, setWp] = useState("420");
   const [cash, setCash] = useState("15.00");
@@ -21,8 +22,8 @@ export default function MyLiveriesPage() {
   async function create(e: React.FormEvent) {
     e.preventDefault();
     if (!currentUser || !name) return;
-    await apiPost("/liveries", { creator_id: currentUser.trader_id, compatible_aircraft: Number(acId), name, image_url: imgUrl, description: desc, robux_price: robux, wp_price: wp, cash_price: cash });
-    setName(""); setImgUrl(""); setDesc(""); load();
+    await apiPost("/liveries", { creator_id: currentUser.trader_id, compatible_aircraft: Number(acId), name, roblox_asset_id: assetId.trim() ? Number(assetId.trim()) : null, image_url: imgUrl, description: desc, robux_price: robux, wp_price: wp, cash_price: cash });
+    setName(""); setImgUrl(""); setAssetId(""); setDesc(""); load();
   }
   return (
     <div className="flex flex-col gap-5 max-w-[1440px] mx-auto">
