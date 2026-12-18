@@ -38,7 +38,7 @@ router.post("/", async (req, res) => {
     res.json(rows[0]);
 });
 router.post("/:id/deliveries", async (req, res) => {
-    const { preview_image_url, version_label, trader_id } = req.body;
+    const { preview_image_url, version_label, trader_id, roblox_asset_id } = req.body;
     if (trader_id && !(await canAccess(req.params.id, Number(trader_id), true))) {
         return res.status(403).json({ error: "Only the assigned artist can upload deliveries" });
     }
@@ -46,7 +46,7 @@ router.post("/:id/deliveries", async (req, res) => {
         ? { rows: [{ livery_id: Number(req.body.livery_id) }] }
         : await db_1.pool.query("SELECT livery_id FROM liveries WHERE commission_id = $1 LIMIT 1", [req.params.id]);
     const liveryId = liv.rows[0]?.livery_id ?? null;
-    const del = (await db_1.pool.query("INSERT INTO commission_deliveries (livery_id, preview_image_url, approval_status, version_label) VALUES ($1,$2,'pending',$3) RETURNING *", [liveryId, preview_image_url, version_label || "v1.0"])).rows[0];
+    const del = (await db_1.pool.query("INSERT INTO commission_deliveries (livery_id, preview_image_url, approval_status, version_label, roblox_asset_id) VALUES ($1,$2,'pending',$3,$4) RETURNING *", [liveryId, preview_image_url, version_label || "v1.0", roblox_asset_id ? Number(roblox_asset_id) : null])).rows[0];
     await db_1.pool.query("INSERT INTO commission_has_deliveries (commission_id, delivery_id) VALUES ($1,$2)", [req.params.id, del.delivery_id]);
     res.json(del);
 });

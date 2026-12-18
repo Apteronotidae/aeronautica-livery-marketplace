@@ -40,6 +40,9 @@ export default function MyLiveriesPage() {
         <label className="flex flex-col gap-1 font-mono text-mono-sm text-muted">PREVIEW IMAGE URL
           <input value={imgUrl} onChange={e => setImgUrl(e.target.value)} placeholder="https://i.ibb.co/... (optional)" className="h-9 px-2.5 rounded bg-surface border border-border-hairline text-on-surface font-mono text-mono-sm" />
         </label>
+        <label className="flex flex-col gap-1 font-mono text-mono-sm text-muted">ROBLOX ASSET ID
+          <input value={assetId} onChange={e => setAssetId(e.target.value)} placeholder="e.g. 90876828 (optional)" className="h-9 px-2.5 rounded bg-surface border border-border-hairline text-on-surface font-mono text-mono-sm" />
+        </label>
         <label className="flex flex-col gap-1 font-mono text-mono-sm text-muted">ROBUX PRICE (R$)
           <input value={robux} onChange={e => setRobux(e.target.value)} type="number" min="0" className="h-9 px-2.5 rounded bg-surface border border-border-hairline text-on-surface font-mono text-mono-sm" />
         </label>
