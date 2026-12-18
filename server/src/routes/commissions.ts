@@ -65,4 +65,18 @@ router.patch("/:id", async (req, res) => {
   res.json(rows[0]);
 });
 
+router.patch("/:id/deliveries/:deliveryId", async (req, res) => {
+  const { approval_status, trader_id, feedback } = req.body;
+  const c = await pool.query("SELECT client_id FROM commissions WHERE commission_id = $1", [req.params.id]);
+  if (!c.rows.length) return res.status(404).json({ error: "Commission not found" });
+  if (trader_id && c.rows[0].client_id !== Number(trader_id)) {
+    return res.status(403).json({ error: "Only the client can review deliveries" });
+  }
+  const { rows } = await pool.query(
+    "UPDATE commission_deliveries SET approval_status = $1, feedback = COALESCE($2, feedback), reviewed_by = $3, reviewed_at = NOW() WHERE delivery_id = $4 RETURNING *",
+    [approval_status, feedback || null, trader_id ? Number(trader_id) : null, req.params.deliveryId]
+  );
+  res.json(rows[0]);
+});
+
 export default router;

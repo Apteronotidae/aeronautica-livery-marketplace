@@ -47,6 +47,15 @@ export default function CommissionDetailsPage() {
     load();
   }
 
+  async function reviewDelivery(deliveryId: number, approval_status: "approved" | "rejected") {
+    if (!currentUser) return;
+    await apiPatch(`/commissions/${id}/deliveries/${deliveryId}`, {
+      approval_status,
+      trader_id: currentUser.trader_id,
+    });
+    load();
+  }
+
   if (forbidden) {
     return (
       <div className="flex flex-col gap-4 max-w-[1200px] mx-auto">
@@ -61,7 +70,8 @@ export default function CommissionDetailsPage() {
 
   if (!c) return <div className="font-mono text-mono-md text-muted">Loading commission...</div>;
 
-  const isArtist = currentUser?.trader_id === c.artist_id || currentUser?.is_admin;
+  const isArtist = currentUser?.trader_id === c.artist_id;
+  const isClient = currentUser?.trader_id === c.client_id;
 
   return (
     <div className="flex flex-col gap-6 max-w-[1200px] mx-auto">
@@ -96,9 +106,17 @@ export default function CommissionDetailsPage() {
         {(c.deliveries || []).map((d: any) => (
           <div key={d.delivery_id} className="bg-surface-container border border-border-hairline rounded overflow-hidden">
             {d.preview_image_url && <img src={d.preview_image_url} alt={d.version_label} className="w-full aspect-video object-cover" />}
-            <div className="p-3.5 flex justify-between font-mono text-mono-sm">
+            <div className="p-3.5 flex items-center justify-between gap-2 font-mono text-mono-sm">
               <span>{d.version_label}</span>
-              <span className="text-accent uppercase">{d.approval_status}</span>
+              <div className="flex items-center gap-2">
+                {isClient && d.approval_status === "pending" && (
+                  <>
+                    <button onClick={() => reviewDelivery(d.delivery_id, "approved")} className="h-7 px-2.5 rounded bg-primary text-on-primary font-semibold">APPROVE</button>
+                    <button onClick={() => reviewDelivery(d.delivery_id, "rejected")} className="h-7 px-2.5 rounded border border-border-hairline text-accent font-semibold">REJECT</button>
+                  </>
+                )}
+                <span className="text-accent uppercase">{d.approval_status}</span>
+              </div>
             </div>
           </div>
         ))}

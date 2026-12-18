@@ -58,5 +58,16 @@ router.patch("/:id", async (req, res) => {
     const { rows } = await db_1.pool.query("UPDATE commissions SET status = $1, updated_at = NOW() WHERE commission_id = $2 RETURNING *", [status, req.params.id]);
     res.json(rows[0]);
 });
+router.patch("/:id/deliveries/:deliveryId", async (req, res) => {
+    const { approval_status, trader_id, feedback } = req.body;
+    const c = await db_1.pool.query("SELECT client_id FROM commissions WHERE commission_id = $1", [req.params.id]);
+    if (!c.rows.length)
+        return res.status(404).json({ error: "Commission not found" });
+    if (trader_id && c.rows[0].client_id !== Number(trader_id)) {
+        return res.status(403).json({ error: "Only the client can review deliveries" });
+    }
+    const { rows } = await db_1.pool.query("UPDATE commission_deliveries SET approval_status = $1, feedback = COALESCE($2, feedback), reviewed_by = $3, reviewed_at = NOW() WHERE delivery_id = $4 RETURNING *", [approval_status, feedback || null, trader_id ? Number(trader_id) : null, req.params.deliveryId]);
+    res.json(rows[0]);
+});
 exports.default = router;
 //# sourceMappingURL=commissions.js.map
