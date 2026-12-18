@@ -29,6 +29,11 @@ export default function EditLiveryPage() {
         <label className="flex flex-col gap-1"><span className="font-mono text-mono-sm text-muted">VISIBILITY STATUS</span><select value={status} onChange={e=>setStatus(e.target.value)} className="h-9 px-3 rounded bg-surface border border-border-hairline font-mono text-mono-sm"><option value="public">public</option><option value="unlisted">unlisted</option><option value="draft">draft</option></select></label>
         <label className="flex flex-col gap-1"><span className="font-mono text-mono-sm text-muted">ROBLOX ASSET ID</span><input value={assetId} onChange={e=>setAssetId(e.target.value)} className="h-9 px-3 rounded bg-surface border border-border-hairline font-mono text-mono-sm" /></label>
         <label className="flex flex-col gap-1"><span className="font-mono text-mono-sm text-muted">DESCRIPTION</span><textarea value={desc} onChange={e=>setDesc(e.target.value)} rows={4} className="p-3 rounded bg-surface border border-border-hairline text-body-sm" /></label>
+        <label className="flex flex-col gap-1">
+          <span className="font-mono text-mono-sm text-muted">THUMBNAIL IMAGE URL</span>
+          <input value={imageUrl} onChange={e=>setImageUrl(e.target.value)} placeholder="https://i.ibb.co/... (optional)" className="h-9 px-3 rounded bg-surface border border-border-hairline font-mono text-mono-sm" />
+          {imageUrl && <img src={imageUrl} alt="Thumbnail preview" className="mt-2 w-full max-w-sm aspect-video object-cover rounded border border-border-hairline" />}
+        </label>
         <div className="flex items-center justify-between pt-2">
           <button type="button" onClick={remove} className="h-9 px-3 rounded border border-border-hairline font-mono text-mono-sm text-accent hover:bg-surface-container-high">Delete Livery</button>
           <button type="submit" className="h-9 px-4 rounded bg-primary text-on-primary text-label-lg font-semibold">Save Changes</button>
