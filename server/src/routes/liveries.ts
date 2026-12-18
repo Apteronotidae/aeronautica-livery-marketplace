@@ -37,8 +37,14 @@ router.post("/", async (req, res) => {
   } catch (e: any) { await client.query("ROLLBACK"); res.status(400).json({ error: e.message }); } finally { client.release(); }
 });
 router.patch("/:id", async (req, res) => {
-  const { name, status, roblox_asset_id, description } = req.body;
+  const { name, status, roblox_asset_id, description, image_url } = req.body;
   const { rows } = await pool.query("UPDATE liveries SET name = COALESCE($1, name), status = COALESCE($2, status), roblox_asset_id = COALESCE($3, roblox_asset_id), description = COALESCE($4, description), updated_at = NOW() WHERE livery_id = $5 RETURNING *", [name, status, roblox_asset_id, description, req.params.id]);
+  if (typeof image_url === "string" && image_url.trim()) {
+    const upd = await pool.query("UPDATE livery_images SET image_url = $1 WHERE livery_id = $2 AND is_primary = true", [image_url.trim(), req.params.id]);
+    if (upd.rowCount === 0) {
+      await pool.query("INSERT INTO livery_images (livery_id, image_url, display_order, is_primary) VALUES ($1,$2,1,true)", [req.params.id, image_url.trim()]);
+    }
+  }
   res.json(rows[0] || null);
 });
 router.delete("/:id", async (req, res) => {

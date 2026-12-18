@@ -9,10 +9,11 @@ export default function EditLiveryPage() {
   const [status, setStatus] = useState("public");
   const [assetId, setAssetId] = useState("");
   const [desc, setDesc] = useState("");
-  useEffect(() => { apiGet<any>("/liveries/" + id).then(d => { setName(d.name || ""); setStatus(d.status || "public"); setAssetId(d.roblox_asset_id || ""); setDesc(d.description || ""); }).catch(() => {}); }, [id]);
+  const [imageUrl, setImageUrl] = useState("");
+  useEffect(() => { apiGet<any>("/liveries/" + id).then(d => { setName(d.name || ""); setStatus(d.status || "public"); setAssetId(d.roblox_asset_id || ""); setDesc(d.description || ""); setImageUrl(d.primary_image || ""); }).catch(() => {}); }, [id]);
   async function save(e: React.FormEvent) {
     e.preventDefault();
-    await fetch("/api/liveries/" + id, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, status, roblox_asset_id: assetId || null, description: desc }) });
+    await fetch("/api/liveries/" + id, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, status, roblox_asset_id: assetId || null, description: desc, image_url: imageUrl.trim() || undefined }) });
     nav("/my-liveries");
   }
   async function remove() {
