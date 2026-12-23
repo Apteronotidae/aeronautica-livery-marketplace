@@ -2,7 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { UserProvider } from "./context/UserContext";
 import Layout from "./components/Layout";
 import GlobalLoadingOverlay from "./components/GlobalLoadingOverlay";
-import OverviewPage from "./pages/OverviewPage";
+import RoleDashboardPage from "./pages/RoleDashboardPage";
 import ExploreLiveriesPage from "./pages/ExploreLiveriesPage";
 import MyLiveriesPage from "./pages/MyLiveriesPage";
 import CreateLiveryPage from "./pages/CreateLiveryPage";
@@ -30,7 +30,7 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route element={<Layout />}>
-            <Route path="/" element={<OverviewPage />} />
+            <Route path="/" element={<RoleDashboardPage />} />
             <Route path="/explore" element={<ExploreLiveriesPage />} />
             <Route path="/my-liveries" element={<MyLiveriesPage />} />
             <Route path="/liveries/new" element={<CreateLiveryPage />} />
@@ -50,7 +50,7 @@ export default function App() {
             <Route path="/commissions" element={<CommissionsPage />} />
             <Route path="/orders" element={<OrdersPage />} />
             <Route path="/wallet" element={<WalletPage />} />
-            <Route path="*" element={<OverviewPage />} />
+            <Route path="*" element={<RoleDashboardPage />} />
           </Route>
         </Routes>
       </BrowserRouter>
