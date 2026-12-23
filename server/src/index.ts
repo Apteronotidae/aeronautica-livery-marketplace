@@ -8,6 +8,7 @@ import orderRoutes from "./routes/orders";
 import commissionRoutes from "./routes/commissions";
 import offerRoutes from "./routes/offers";
 import adminRoutes from "./routes/admin";
+import authRoutes from "./routes/auth";
 
 const app = express();
 app.use(cors());
@@ -25,6 +26,7 @@ app.use("/api/orders", orderRoutes);
 app.use("/api/commissions", commissionRoutes);
 app.use("/api/offers", offerRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/auth", authRoutes);
 
 if (!process.env.VERCEL) {
   app.listen(process.env.PORT || 3001, () =>
